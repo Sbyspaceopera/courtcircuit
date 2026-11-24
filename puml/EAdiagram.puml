@@ -1,0 +1,100 @@
+@startuml
+title Schéma conceptuel - CourtCircuit
+!theme plain
+hide circle
+
+
+entity client {
+    <u>id</u>
+    --
+    login
+    password_hash
+    first_name
+    last_name
+    email
+    phone
+    street_name
+    num_in_street
+    box [0..1]
+}
+
+entity producer {
+    <u>id</u>
+    --
+    name
+    email
+    phone
+    street_name
+    num_in_street
+    box [0..1]
+}
+
+
+entity locality {
+    <u>id</u>
+    --
+    name
+    zip_code
+    country
+}
+
+entity product {
+    <u>id</u>
+    --
+    unit_price
+    imageURL [0..1]
+    isInStock
+}
+
+entity category {
+    <u>name</u>
+}
+
+entity product_translation {
+    <u>language_code</u>
+    --
+    name
+    description
+}
+
+entity category_translation {
+    <u>language_code</u>
+    --
+    name
+}
+
+entity order {
+    <u>id</u>
+    --
+    creation_time
+    payment_status
+    payment_reference [0..1]
+    payment_date [0..1]
+    recipient_first_name
+    recipient_last_name
+    delivery_street_name
+    delivery_num_in_street
+    delivery_box [0..1]
+}
+
+entity order_line {
+    --
+    quantity
+    price_at_the_time
+    name_at_the_time
+}
+note top of order_line : id(order_line) : id(order), id(product)
+
+' Relations
+client ||--o{ order
+order ||--|{ order_line
+order_line }o--|| product
+producer ||--o{ product
+locality ||--o{ client
+locality ||--o{ producer
+locality ||--o{ order
+product }o--|| category
+product ||--|{ product_translation
+category ||--|{ category_translation
+
+@enduml

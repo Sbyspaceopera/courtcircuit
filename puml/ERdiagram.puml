@@ -1,0 +1,111 @@
+@startuml
+title Schéma relationnel - CourtCircuit
+!theme plain
+hide circle
+
+entity client {
+    <u>id</u> : int
+    --
+    login : varchar(50) UNIQUE
+    password_hash : varchar(255)
+    first_name : varchar(100)
+    last_name : varchar(100)
+    email : varchar(254)
+    phone : varchar(30)
+    street_name : varchar(150)
+    num_in_street : varchar(20)
+    box : varchar(20) [0..1]
+    locality_id : int
+}
+
+entity producer {
+    <u>id</u> : int
+    --
+    name : varchar(150)
+    email : varchar(254)
+    phone : varchar(30)
+    street_name : varchar(150)
+    num_in_street : varchar(20)
+    box : varchar(20) [0..1]
+    locality_id : int
+}
+
+entity locality {
+    <u>id</u> : int
+    --
+    name : varchar(100)
+    zip_code : varchar(20)
+    country : varchar(100)
+}
+
+entity product {
+    <u>id</u> : int
+    --
+    unit_price : numeric(10,2)
+    image_url : text [0..1]
+    is_in_stock : boolean
+    producer_id : int
+    category_name : varchar(100)
+}
+
+entity category {
+    <u>name</u> : varchar(100)
+}
+
+entity product_translation {
+    <u>product_id</u> : int
+    <u>language_code</u> : varchar(10)
+    --
+    name : varchar(150)
+    description : text
+}
+
+entity category_translation {
+    <u>category_name</u> : varchar(100)
+    <u>language_code</u> : varchar(10)
+    --
+    name : varchar(100)
+}
+
+entity customer_order {
+    <u>id</u> : int
+    --
+    creation_time : timestamptz
+    payment_status : varchar(20)
+    payment_reference : varchar(255) [0..1] UNIQUE
+    payment_date : timestamptz [0..1]
+    recipient_first_name : varchar(100)
+    recipient_last_name : varchar(100)
+    delivery_street_name : varchar(150)
+    delivery_num_in_street : varchar(20)
+    delivery_box : varchar(20) [0..1]
+    client_id : int
+    delivery_locality_id : int
+}
+
+entity order_line {
+    <u>order_id</u> : int
+    <u>product_id</u> : int
+    --
+    quantity : int
+    price_at_the_time : numeric(10,2)
+    name_at_the_time : varchar(150)
+}
+
+' Clés étrangères -> clés référencées
+client::locality_id --> locality::id
+producer::locality_id --> locality::id
+
+product::producer_id --> producer::id
+product::category_name --> category::name
+
+product_translation::product_id --> product::id
+category_translation::category_name --> category::name
+
+customer_order::client_id --> client::id
+customer_order::delivery_locality_id --> locality::id
+
+order_line::order_id --> customer_order::id
+order_line::product_id --> product::id
+
+@enduml
