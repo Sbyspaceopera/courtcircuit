@@ -3,6 +3,7 @@ package org.example.courtcircuit.model;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
@@ -50,17 +51,8 @@ public class RegisterForm {
     @Size(max = 20)
     private String box;
 
-    @NotBlank
-    @Size(min = 4, max = 10)
-    private String zipCode;
-
-    @NotBlank
-    @Size(max = 100)
-    private String locality;
-
-    @NotBlank
-    @Size(max = 100)
-    private String country;
+    @NotNull
+    private Integer localityId;
 
     public String getUsername() {
         return username;
@@ -142,27 +134,11 @@ public class RegisterForm {
         this.box = box;
     }
 
-    public String getZipCode() {
-        return zipCode;
+    public Integer getLocalityId() {
+        return localityId;
     }
 
-    public void setZipCode(String zipCode) {
-        this.zipCode = zipCode;
-    }
-
-    public String getLocality() {
-        return locality;
-    }
-
-    public void setLocality(String locality) {
-        this.locality = locality;
-    }
-
-    public String getCountry() {
-        return country;
-    }
-
-    public void setCountry(String country) {
-        this.country = country;
+    public void setLocalityId(Integer localityId) {
+        this.localityId = localityId;
     }
 }
