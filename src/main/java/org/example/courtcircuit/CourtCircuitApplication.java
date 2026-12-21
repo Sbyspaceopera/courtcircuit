@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class CourtcircuitApplication {
+public class CourtCircuitApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(CourtcircuitApplication.class, args);
+    static void main(String[] args) {
+        SpringApplication.run(CourtCircuitApplication.class, args);
     }
 
 }
