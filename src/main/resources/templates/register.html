@@ -12,8 +12,6 @@
 <main layout:fragment="main-content">
     <h1 th:text="#{register.title}">Sign up</h1>
 
-    <p th:if="${param.success}" role="status" th:text="#{register.success}">Your details are valid.</p>
-
     <form th:action="@{/register}" th:object="${registerForm}" method="post">
         <div class="columns">
             <div>
@@ -72,19 +70,14 @@
                     <span class="error" th:errors="*{box}"></span>
                 </p>
                 <p>
-                    <label for="zipCode" th:text="#{register.zipCode}">Postal code</label><br>
-                    <input type="text" th:field="*{zipCode}" autocomplete="postal-code" required>
-                    <span class="error" th:errors="*{zipCode}"></span>
-                </p>
-                <p>
-                    <label for="locality" th:text="#{register.locality}">City</label><br>
-                    <input type="text" th:field="*{locality}" autocomplete="address-level2" required>
-                    <span class="error" th:errors="*{locality}"></span>
-                </p>
-                <p>
-                    <label for="country" th:text="#{register.country}">Country</label><br>
-                    <input type="text" th:field="*{country}" autocomplete="country-name" required>
-                    <span class="error" th:errors="*{country}"></span>
+                    <label for="localityId" th:text="#{register.locality}">City</label><br>
+                    <select th:field="*{localityId}" required>
+                        <option value="" th:text="#{register.chooseLocality}">Choose a city</option>
+                        <option th:each="locality : ${localities}"
+                                th:value="${locality.id}"
+                                th:text="|${locality.zipCode} ${locality.name} (${locality.country})|">5000 Namur</option>
+                    </select>
+                    <span class="error" th:errors="*{localityId}"></span>
                 </p>
             </div>
         </div>

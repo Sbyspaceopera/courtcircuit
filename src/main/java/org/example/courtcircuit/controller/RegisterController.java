@@ -2,6 +2,8 @@ package org.example.courtcircuit.controller;
 
 import jakarta.validation.Valid;
 import org.example.courtcircuit.model.RegisterForm;
+import org.example.courtcircuit.service.RegisterService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -10,32 +12,62 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.nio.charset.StandardCharsets;
+
 @Controller
 @RequestMapping("/register")
 public class RegisterController {
+    // BCrypt cannot hash more than 72 bytes (an accented letter takes 2 bytes)
+    private static final int MAX_PASSWORD_BYTES = 72;
+
+    private final RegisterService registerService;
+
+    @Autowired
+    public RegisterController(RegisterService registerService) {
+        this.registerService = registerService;
+    }
+
     @GetMapping
     public String register(Model model) {
-        model.addAttribute("title", "Sign up");
         model.addAttribute("registerForm", new RegisterForm());
 
-        return "register";
+        return showForm(model);
     }
 
     @PostMapping
     public String register(Model model,
                            @Valid @ModelAttribute("registerForm") RegisterForm form,
                            BindingResult errors) {
-        if (form.getPassword() != null && !form.getPassword().equals(form.getConfirmPassword())) {
-            errors.rejectValue("confirmPassword", "PasswordMismatch");
+        // Checks that annotations cannot do, only on fields that are valid so far
+        if (!errors.hasFieldErrors("password")) {
+            if (form.getPassword().getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
+                errors.rejectValue("password", "PasswordTooLong");
+            } else if (!form.getPassword().equals(form.getConfirmPassword())) {
+                errors.rejectValue("confirmPassword", "PasswordMismatch");
+            }
+        }
+
+        if (!errors.hasFieldErrors("username") && registerService.isUsernameTaken(form.getUsername())) {
+            errors.rejectValue("username", "UsernameTaken");
+        }
+
+        if (!errors.hasFieldErrors("localityId") && !registerService.localityExists(form.getLocalityId())) {
+            errors.rejectValue("localityId", "UnknownLocality");
         }
 
         if (errors.hasErrors()) {
-            model.addAttribute("title", "Sign up");
-
-            return "register";
+            return showForm(model);
         }
 
-        // TODO: check that the username is free, hash the password and save the client
-        return "redirect:/register?success";
+        registerService.register(form);
+
+        return "redirect:/";
+    }
+
+    private String showForm(Model model) {
+        model.addAttribute("title", "Sign up");
+        model.addAttribute("localities", registerService.getLocalities());
+
+        return "register";
     }
 }
