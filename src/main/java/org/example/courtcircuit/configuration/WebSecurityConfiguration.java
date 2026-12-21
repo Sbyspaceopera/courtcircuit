@@ -10,6 +10,8 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableWebSecurity
 public class WebSecurityConfiguration {
+    public static final String LOGIN_PAGE_URL = "/login";
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
         // Allow the default CSRF configuration
@@ -24,6 +26,9 @@ public class WebSecurityConfiguration {
                                     .permitAll();
                         }
                 );
+
+        // Use custom login page
+        http.formLogin(form -> form.loginPage(LOGIN_PAGE_URL).permitAll());
 
         return http.build();
     }
