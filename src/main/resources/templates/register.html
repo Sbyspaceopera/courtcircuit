@@ -1,0 +1,96 @@
+<!--Adapté des labos par claude Opus 5.5-->
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<main layout:fragment="main-content">
+    <h1 th:text="#{register.title}">Sign up</h1>
+
+    <p th:if="${param.success}" role="status" th:text="#{register.success}">Your details are valid.</p>
+
+    <form th:action="@{/register}" th:object="${registerForm}" method="post">
+        <div class="columns">
+            <div>
+                <h2 th:text="#{register.info-header}">Your information</h2>
+                <p>
+                    <label for="username" th:text="#{login.username}">Username</label><br>
+                    <input type="text" th:field="*{username}" autocomplete="username" required>
+                    <span class="error" th:errors="*{username}"></span>
+                </p>
+                <p>
+                    <label for="password" th:text="#{login.password}">Password</label><br>
+                    <input type="password" th:field="*{password}" autocomplete="new-password" required>
+                    <span class="error" th:errors="*{password}"></span>
+                </p>
+                <p>
+                    <label for="confirmPassword" th:text="#{register.confirmPassword}">Confirm password</label><br>
+                    <input type="password" th:field="*{confirmPassword}" autocomplete="new-password" required>
+                    <span class="error" th:errors="*{confirmPassword}"></span>
+                </p>
+                <p>
+                    <label for="firstName" th:text="#{register.firstName}">First name</label><br>
+                    <input type="text" th:field="*{firstName}" autocomplete="given-name" required>
+                    <span class="error" th:errors="*{firstName}"></span>
+                </p>
+                <p>
+                    <label for="lastName" th:text="#{register.lastName}">Last name</label><br>
+                    <input type="text" th:field="*{lastName}" autocomplete="family-name" required>
+                    <span class="error" th:errors="*{lastName}"></span>
+                </p>
+                <p>
+                    <label for="email" th:text="#{register.email}">Email</label><br>
+                    <input type="email" th:field="*{email}" autocomplete="email" required>
+                    <span class="error" th:errors="*{email}"></span>
+                </p>
+                <p>
+                    <label for="phone" th:text="#{register.phone}">Phone</label><br>
+                    <input type="tel" th:field="*{phone}" autocomplete="tel" required>
+                    <span class="error" th:errors="*{phone}"></span>
+                </p>
+            </div>
+            <div>
+                <h2 th:text="#{register.address}">Your address</h2>
+                <p>
+                    <label for="streetName" th:text="#{register.streetName}">Street</label><br>
+                    <input type="text" th:field="*{streetName}" required>
+                    <span class="error" th:errors="*{streetName}"></span>
+                </p>
+                <p>
+                    <label for="numInStreet" th:text="#{register.numInStreet}">Number</label><br>
+                    <input type="text" th:field="*{numInStreet}" required>
+                    <span class="error" th:errors="*{numInStreet}"></span>
+                </p>
+                <p>
+                    <label for="box" th:text="#{register.box}">Box (optional)</label><br>
+                    <input type="text" th:field="*{box}">
+                    <span class="error" th:errors="*{box}"></span>
+                </p>
+                <p>
+                    <label for="zipCode" th:text="#{register.zipCode}">Postal code</label><br>
+                    <input type="text" th:field="*{zipCode}" autocomplete="postal-code" required>
+                    <span class="error" th:errors="*{zipCode}"></span>
+                </p>
+                <p>
+                    <label for="locality" th:text="#{register.locality}">City</label><br>
+                    <input type="text" th:field="*{locality}" autocomplete="address-level2" required>
+                    <span class="error" th:errors="*{locality}"></span>
+                </p>
+                <p>
+                    <label for="country" th:text="#{register.country}">Country</label><br>
+                    <input type="text" th:field="*{country}" autocomplete="country-name" required>
+                    <span class="error" th:errors="*{country}"></span>
+                </p>
+            </div>
+        </div>
+        <button type="submit" th:text="#{register.submit}">Sign up</button>
+    </form>
+</main>
+
+</body>
+</html>
