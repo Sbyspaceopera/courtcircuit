@@ -1,3 +1,4 @@
+<!--Adapté des labos par claude Opus 5.5-->
 <!DOCTYPE html>
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
@@ -9,7 +10,17 @@
 <body>
 
 <main layout:fragment="main-content">
-    <h1>Work in progress</h1>
+    <p><a th:href="@{/categories}" th:text="#{catalog.backToCategories}">All categories</a></p>
+
+    <h1 th:text="${category} ? ${category.name} : #{catalog.allProducts}">All products</h1>
+
+    <p th:if="${products.isEmpty()}" th:text="#{catalog.empty}">No products here yet.</p>
+
+    <div class="tiles">
+        <th:block th:each="product : ${products}">
+            <div th:replace="~{fragments/fragments :: productTile(${product})}"></div>
+        </th:block>
+    </div>
 </main>
 
 </body>

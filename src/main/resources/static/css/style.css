@@ -61,3 +61,29 @@ main {
 @media (max-width: 600px) {
     .columns { grid-template-columns: 1fr; }
 }
+
+/* Grid of category and product tiles */
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.tile {
+    display: block;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.tile h2 { font-size: 1.1rem; margin: .5rem 0; }
+
+.tile img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.price { font-weight: bold; }
+.unavailable { color: #b00020; }

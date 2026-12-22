@@ -11,6 +11,7 @@
     <nav>
         <a th:href="@{/}" th:text="#{nav.home}">Home</a>
         <a th:href="@{/catalog}" th:text="#{nav.catalog}">Catalog</a>
+        <a th:href="@{/categories}" th:text="#{nav.categories}">Categories</a>
         <a th:href="@{/cart}" th:text="#{nav.cart}">Cart</a>
     </nav>
 
@@ -32,6 +33,22 @@
         <a th:href="@{''(lang='fr')}">FR</a>
     </div>
 </header>
+
+<!-- A category, links to its products -->
+<a th:fragment="categoryTile(category)" class="tile"
+   th:href="@{/catalog(category=${category.code})}">
+    <h2 th:text="${category.name}">Fruit</h2>
+</a>
+
+<!-- A product of the catalog -->
+<article th:fragment="productTile(product)" class="tile">
+    <!-- No product has a picture yet: show the logo instead -->
+    <img th:src="${product.imageUrl} ?: @{/images/CourtCircuit.webp}" th:alt="${product.name}">
+    <h2 th:text="${product.name}">Carrots</h2>
+    <p class="price" th:text="|${#numbers.formatDecimal(product.unitPrice, 1, 2)} €|">2.40 €</p>
+    <p th:unless="${product.inStock}" class="unavailable" th:text="#{product.unavailable}">Unavailable</p>
+    <a th:href="@{/product/{id}(id=${product.id})}" th:text="#{product.details}">Details</a>
+</article>
 
 <footer th:fragment="footer" class="footer">
     <p>CourtCircuit</p>
