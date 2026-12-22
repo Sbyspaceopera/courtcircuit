@@ -37,15 +37,15 @@
 <!-- A category, links to its products -->
 <a th:fragment="categoryTile(category)" class="tile"
    th:href="@{/catalog(category=${category.code})}">
-    <h2 th:text="${category.name}">Fruit</h2>
+    <h2 th:text="${category.name}">Error</h2>
 </a>
 
 <!-- A product of the catalog -->
 <article th:fragment="productTile(product)" class="tile">
-    <!-- No product has a picture yet: show the logo instead -->
+    <!-- Default to the courcircuit logo if no image-->
     <img th:src="${product.imageUrl} ?: @{/images/CourtCircuit.webp}" th:alt="${product.name}">
-    <h2 th:text="${product.name}">Carrots</h2>
-    <p class="price" th:text="|${#numbers.formatDecimal(product.unitPrice, 1, 2)} €|">2.40 €</p>
+    <h2 th:text="${product.name}">Error</h2>
+    <p class="price" th:text="|${#numbers.formatDecimal(product.unitPrice, 1, 2)} €|">Error</p>
     <p th:unless="${product.inStock}" class="unavailable" th:text="#{product.unavailable}">Unavailable</p>
     <a th:href="@{/product/{id}(id=${product.id})}" th:text="#{product.details}">Details</a>
 </article>
