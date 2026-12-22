@@ -9,7 +9,51 @@
 <body>
 
 <main layout:fragment="main-content">
-    <h1>Work in progress</h1>
+    <h1 th:text="#{cart.title}">Cart</h1>
+
+    <p th:if="${param.error}" class="error" role="alert" th:text="#{cart.error}">Invalid quantity.</p>
+
+    <p th:if="${lines.isEmpty()}" th:text="#{cart.empty}">Your cart is empty.</p>
+
+    <table th:unless="${lines.isEmpty()}" class="cart">
+        <thead>
+            <tr>
+                <th th:text="#{cart.product}">Product</th>
+                <th th:text="#{cart.unitPrice}">Unit price</th>
+                <th th:text="#{cart.quantity}">Quantity</th>
+                <th th:text="#{cart.lineTotal}">Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="line : ${lines}">
+                <td><a th:href="@{/product/{id}(id=${line.product.id})}" th:text="${line.product.name}">Carrots</a></td>
+                <td th:text="|${#numbers.formatDecimal(line.product.unitPrice, 1, 2)} €|">0.00 €</td>
+                <td>
+                    <form th:action="@{/cart/update}" method="post">
+                        <input type="hidden" name="productId" th:value="${line.product.id}">
+                        <input type="number" name="quantity" th:value="${line.quantity}" min="1" max="99" required
+                               th:aria-label="#{cart.quantity}">
+                        <button type="submit" th:text="#{cart.update}">Update</button>
+                    </form>
+                </td>
+                <td th:text="|${#numbers.formatDecimal(line.total, 1, 2)} €|">0.00 €</td>
+                <td>
+                    <form th:action="@{/cart/remove}" method="post">
+                        <input type="hidden" name="productId" th:value="${line.product.id}">
+                        <button type="submit" th:text="#{cart.remove}">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p th:unless="${lines.isEmpty()}" class="price">
+        <span th:text="#{cart.total}">Cart total</span> :
+        <span th:text="|${#numbers.formatDecimal(total, 1, 2)} €|">0.00 €</span>
+    </p>
+
+    <p><a th:href="@{/categories}" th:text="#{cart.continue}">Continue shopping</a></p>
 </main>
 
 </body>
