@@ -87,3 +87,8 @@ main {
 
 .price { font-weight: bold; }
 .unavailable { color: #b00020; }
+
+.cart { width: 100%; border-collapse: collapse; }
+.cart th,
+.cart td { padding: .5rem; border-bottom: 1px solid #ddd; text-align: left; }
+.cart form { margin: 0; }
