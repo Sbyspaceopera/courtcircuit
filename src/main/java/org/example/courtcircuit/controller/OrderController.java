@@ -8,6 +8,7 @@ import org.example.courtcircuit.model.OrderForm;
 import org.example.courtcircuit.service.CartService;
 import org.example.courtcircuit.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.security.Principal;
 import java.util.List;
@@ -30,11 +32,14 @@ import java.util.Locale;
 public class OrderController {
     private final CartService cartService;
     private final OrderService orderService;
+    private final String sellerEmail;
 
     @Autowired
-    public OrderController(CartService cartService, OrderService orderService) {
+    public OrderController(CartService cartService, OrderService orderService,
+                           @Value("${paypal.seller-email}") String sellerEmail) {
         this.cartService = cartService;
         this.orderService = orderService;
+        this.sellerEmail = sellerEmail;
     }
 
     // Same session attribute as in CartController
@@ -97,6 +102,11 @@ public class OrderController {
 
         model.addAttribute("title", "Order");
         model.addAttribute("order", order);
+        model.addAttribute("sellerEmail", sellerEmail);
+        // PayPal needs full addresses, e.g. http://localhost:8080/payment/4
+        model.addAttribute("paymentUrl", ServletUriComponentsBuilder.fromCurrentContextPath()
+                .path("/payment/" + id)
+                .toUriString());
 
         return "order-details";
     }

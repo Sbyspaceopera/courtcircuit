@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class OrderService {
@@ -91,6 +92,21 @@ public class OrderService {
 
         if (order == null || !order.getClient().getLogin().equals(login)) {
             return null;
+        }
+
+        return order;
+    }
+
+    // Returns null when the order does not exist or belongs to someone else
+    public Order payOrder(Integer id, String login) {
+        Order order = getOrder(id, login);
+
+        // Only a pending order can be paid
+        if (order != null && order.getPaymentStatus().equals(Order.PENDING)) {
+            order.setPaymentStatus(Order.PAID);
+            order.setPaymentReference("PAYPAL-" + UUID.randomUUID());
+            order.setPaymentDate(OffsetDateTime.now());
+            orderDataAccess.updatePayment(order);
         }
 
         return order;

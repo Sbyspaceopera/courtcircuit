@@ -21,9 +21,12 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -93,5 +96,43 @@ class OrderServiceTests {
 
         carrots.setInStock(false);
         assertFalse(orderService.allInStock(lines));
+    }
+
+    @Test
+    void payingPendingOrderSavesReferenceAndDate() {
+        Order order = new Order();
+        order.setClient(alice);
+        order.setPaymentStatus(Order.PENDING);
+        when(orderDataAccess.findById(1)).thenReturn(order);
+
+        orderService.payOrder(1, "alice");
+
+        verify(orderDataAccess).updatePayment(order);
+        assertEquals(Order.PAID, order.getPaymentStatus());
+        assertNotNull(order.getPaymentReference());
+        assertNotNull(order.getPaymentDate());
+    }
+
+    @Test
+    void cancelledOrderCannotBePaid() {
+        Order order = new Order();
+        order.setClient(alice);
+        order.setPaymentStatus("CANCELLED");
+        when(orderDataAccess.findById(1)).thenReturn(order);
+
+        orderService.payOrder(1, "alice");
+
+        verify(orderDataAccess, never()).updatePayment(any());
+    }
+
+    @Test
+    void clientCannotPayTheOrderOfSomeoneElse() {
+        Order order = new Order();
+        order.setClient(alice);
+        order.setPaymentStatus(Order.PENDING);
+        when(orderDataAccess.findById(1)).thenReturn(order);
+
+        assertNull(orderService.payOrder(1, "benoit"));
+        verify(orderDataAccess, never()).updatePayment(any());
     }
 }

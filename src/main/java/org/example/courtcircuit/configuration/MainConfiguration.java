@@ -47,7 +47,8 @@ public class MainConfiguration implements WebMvcConfigurer {
         resolver.setCookiePath("/");
         resolver.setCookieHttpOnly(true);
         resolver.setCookieSecure(true);
-        resolver.setCookieSameSite("Strict");
+        // Lax: the language is kept when PayPal sends the client back
+        resolver.setCookieSameSite("Lax");
         resolver.setCookieMaxAge(Duration.ofMillis(-1));
 
         return resolver;
