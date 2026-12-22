@@ -41,6 +41,7 @@ class RegisterServiceTests {
         RegisterForm form = new RegisterForm();
         form.setUsername("david");
         form.setPassword("password123");
+        form.setCompany(" ");
         form.setBox("");
         form.setLocalityId(1);
         Locality namur = new Locality();
@@ -53,6 +54,7 @@ class RegisterServiceTests {
         verify(clientDataAccess).save(saved.capture());
         assertEquals("david", saved.getValue().getLogin());
         assertEquals("hash", saved.getValue().getPasswordHash());
+        assertNull(saved.getValue().getCompany());
         assertNull(saved.getValue().getBox());
         assertSame(namur, saved.getValue().getLocality());
     }

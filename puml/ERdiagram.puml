@@ -12,6 +12,7 @@ entity client {
     last_name : varchar(100)
     email : varchar(254)
     phone : varchar(30)
+    company : varchar(100) [0..1]
     street_name : varchar(150)
     num_in_street : varchar(20)
     box : varchar(20) [0..1]

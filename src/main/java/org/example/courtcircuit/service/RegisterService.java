@@ -47,6 +47,7 @@ public class RegisterService {
         client.setLastName(form.getLastName());
         client.setEmail(form.getEmail());
         client.setPhone(form.getPhone());
+        client.setCompany(form.getCompany() == null || form.getCompany().isBlank() ? null : form.getCompany());
         client.setStreetName(form.getStreetName());
         client.setNumInStreet(form.getNumInStreet());
         client.setBox(form.getBox() == null || form.getBox().isBlank() ? null : form.getBox());

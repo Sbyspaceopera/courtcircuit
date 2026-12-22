@@ -9,6 +9,7 @@ public class Client {
     private String lastName;
     private String email;
     private String phone;
+    private String company;
     private String streetName;
     private String numInStreet;
     private String box;
@@ -71,6 +72,14 @@ public class Client {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getCompany() {
+        return company;
+    }
+
+    public void setCompany(String company) {
+        this.company = company;
     }
 
     public String getStreetName() {

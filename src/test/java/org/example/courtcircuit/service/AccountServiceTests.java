@@ -58,6 +58,7 @@ class AccountServiceTests {
     void updateChangesInformationButNotLoginOrPassword() {
         AccountForm form = new AccountForm();
         form.setFirstName("Alicia");
+        form.setCompany("Les Lilas");
         form.setBox(" ");
         form.setLocalityId(1);
         when(localityDataAccess.findById(1)).thenReturn(namur);
@@ -66,6 +67,7 @@ class AccountServiceTests {
 
         verify(clientDataAccess).save(alice);
         assertEquals("Alicia", alice.getFirstName());
+        assertEquals("Les Lilas", alice.getCompany());
         assertNull(alice.getBox());
         assertSame(namur, alice.getLocality());
         assertEquals(7, alice.getId());

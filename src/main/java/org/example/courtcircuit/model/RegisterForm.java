@@ -39,6 +39,10 @@ public class RegisterForm {
     @Pattern(regexp = "\\+?[0-9]( ?[0-9]){7,14}")
     private String phone;
 
+    // optional
+    @Size(max = 100)
+    private String company;
+
     @NotBlank
     @Size(max = 150)
     private String streetName;
@@ -108,6 +112,14 @@ public class RegisterForm {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getCompany() {
+        return company;
+    }
+
+    public void setCompany(String company) {
+        this.company = company;
     }
 
     public String getStreetName() {

@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS client (
     last_name VARCHAR(100) NOT NULL,
     email VARCHAR(254) NOT NULL,
     phone VARCHAR(30) NOT NULL,
+    company VARCHAR(100),
     street_name VARCHAR(150) NOT NULL,
     num_in_street VARCHAR(20) NOT NULL,
     box VARCHAR(20),

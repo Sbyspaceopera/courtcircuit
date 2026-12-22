@@ -13,6 +13,7 @@ entity client {
     last_name
     email
     phone
+    company [0..1]
     street_name
     num_in_street
     box [0..1]
