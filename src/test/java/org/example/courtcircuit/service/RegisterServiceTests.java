@@ -1,3 +1,4 @@
+// Written by claude Opus 5.5
 package org.example.courtcircuit.service;
 
 import org.example.courtcircuit.dataAccess.dao.ClientDataAccess;
