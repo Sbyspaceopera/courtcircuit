@@ -1,12 +1,7 @@
 // Written by claude opus 5.5 based on the DB and model
 package org.example.courtcircuit.dataAccess.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
@@ -29,6 +24,10 @@ public class ProductEntity {
 
     @Column(name = "category_name")
     private String categoryName;
+
+    @ManyToOne
+    @JoinColumn(name = "producer_id")
+    private ProducerEntity producer;
 
     public ProductEntity() {
     }
@@ -71,5 +70,13 @@ public class ProductEntity {
 
     public void setCategoryName(String categoryName) {
         this.categoryName = categoryName;
+    }
+
+    public ProducerEntity getProducer() {
+        return producer;
+    }
+
+    public void setProducer(ProducerEntity producer) {
+        this.producer = producer;
     }
 }

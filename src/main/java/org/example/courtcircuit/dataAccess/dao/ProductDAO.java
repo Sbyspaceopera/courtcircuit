@@ -1,5 +1,6 @@
 package org.example.courtcircuit.dataAccess.dao;
 
+import org.example.courtcircuit.dataAccess.entity.ProductTranslationId;
 import org.example.courtcircuit.dataAccess.repository.ProductTranslationRepository;
 import org.example.courtcircuit.dataAccess.util.ProductMapper;
 import org.example.courtcircuit.model.Product;
@@ -36,5 +37,12 @@ public class ProductDAO implements ProductDataAccess {
                 .stream()
                 .map(productMapper::productTranslationEntityToProductModel)
                 .toList();
+    }
+
+    @Override
+    public Product findById(Integer id, String languageCode) {
+        return productTranslationRepository.findById(new ProductTranslationId(id, languageCode))
+                .map(productMapper::productTranslationEntityToProductModel)
+                .orElse(null);
     }
 }

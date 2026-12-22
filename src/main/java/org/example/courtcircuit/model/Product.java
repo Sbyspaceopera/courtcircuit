@@ -11,6 +11,8 @@ public class Product {
     private String imageUrl;
     private Boolean inStock;
     private String categoryCode;
+    private String producerName;
+    private String producerLocality;
 
     public Product() {
     }
@@ -69,5 +71,21 @@ public class Product {
 
     public void setCategoryCode(String categoryCode) {
         this.categoryCode = categoryCode;
+    }
+
+    public String getProducerName() {
+        return producerName;
+    }
+
+    public void setProducerName(String producerName) {
+        this.producerName = producerName;
+    }
+
+    public String getProducerLocality() {
+        return producerLocality;
+    }
+
+    public void setProducerLocality(String producerLocality) {
+        this.producerLocality = producerLocality;
     }
 }
