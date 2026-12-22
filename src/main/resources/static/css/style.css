@@ -48,3 +48,16 @@ main {
     font-size: .875rem;
     color: #666;
 }
+
+.error { color: #b00020; }
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2rem;
+}
+
+/* One column on small screens */
+@media (max-width: 600px) {
+    .columns { grid-template-columns: 1fr; }
+}
