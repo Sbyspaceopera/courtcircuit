@@ -1,6 +1,9 @@
 package org.example.courtcircuit.controller;
 
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.example.courtcircuit.configuration.WebSecurityConfiguration;
 import org.example.courtcircuit.model.RegisterForm;
 import org.example.courtcircuit.service.RegisterService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,7 +40,8 @@ public class RegisterController {
     @PostMapping
     public String register(Model model,
                            @Valid @ModelAttribute("registerForm") RegisterForm form,
-                           BindingResult errors) {
+                           BindingResult errors,
+                           HttpServletRequest request) {
         // Checks that annotations cannot do, only on fields that are valid so far
         if (!errors.hasFieldErrors("password")) {
             if (form.getPassword().getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
@@ -60,6 +64,15 @@ public class RegisterController {
         }
 
         registerService.register(form);
+
+        try {
+            // Logs the new user in with the password they just chose
+            request.login(form.getUsername(), form.getPassword());
+            request.changeSessionId();
+        } catch (ServletException e) {
+            // Account created but login failed: let them log in by hand
+            return "redirect:" + WebSecurityConfiguration.LOGIN_PAGE_URL;
+        }
 
         return "redirect:/";
     }
