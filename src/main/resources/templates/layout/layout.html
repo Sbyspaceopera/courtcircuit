@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- title is a translation key, or directly a name (product, category) -->
-    <title th:text="${#messages.msgOrNull(title) ?: title}">CourtCircuit</title>
+    <title th:text="#{${title ?: 'CourtCircuit'}}">CourtCircuit</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="icon" type="image/webp" th:href="@{/images/CourtCircuit.webp}">
 </head>

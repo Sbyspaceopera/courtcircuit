@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<!-- Shown by Spring Boot for every error, without technical details -->
+<main layout:fragment="main-content">
+    <h1 th:text="${status == 404} ? #{error.notFound.title} : #{error.other.title}">Page not found</h1>
+    <p th:text="${status == 404} ? #{error.notFound.text} : #{error.other.text}">This page does not exist.</p>
+    <p><a th:href="@{/}" th:text="#{error.backHome}">Back to the home page</a></p>
+</main>
+
+</body>
+</html>
