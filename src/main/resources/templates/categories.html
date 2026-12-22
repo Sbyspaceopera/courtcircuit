@@ -1,0 +1,25 @@
+<!--Adapté des labos par claude Opus 5.5-->
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<main layout:fragment="main-content">
+    <h1 th:text="#{categories.title}">Categories</h1>
+
+    <div class="tiles">
+        <th:block th:each="category : ${categories}">
+            <div th:replace="~{fragments/fragments :: categoryTile(${category})}"></div>
+        </th:block>
+    </div>
+
+    <p><a th:href="@{/catalog}" th:text="#{catalog.allProducts}">All products</a></p>
+</main>
+
+</body>
+</html>
