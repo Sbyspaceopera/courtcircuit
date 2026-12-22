@@ -29,6 +29,10 @@ public class WebSecurityConfiguration {
                 .authorizeHttpRequests(
                         (httpRequest) -> {
                             httpRequest
+                                    // Only for logged-in clients
+                                    .requestMatchers("/order/**", "/payment/**", "/account/**")
+                                    .authenticated()
+                                    // Everything else is public
                                     .anyRequest()
                                     .permitAll();
                         }

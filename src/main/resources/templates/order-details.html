@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<main layout:fragment="main-content">
+    <h1><span th:text="#{order.number}">Order no.</span> <span th:text="${order.id}">1</span></h1>
+
+    <p><strong th:text="#{order.status}">Payment</strong> :
+       <span th:text="#{${'order.status.' + order.paymentStatus}}">Pending</span></p>
+
+    <p th:if="${param.cancelled}" class="error" role="alert" th:text="#{payment.cancelled}">Payment cancelled.</p>
+
+    <table class="cart">
+        <thead>
+            <tr>
+                <th th:text="#{cart.product}">Product</th>
+                <th th:text="#{cart.unitPrice}">Unit price</th>
+                <th th:text="#{cart.quantity}">Quantity</th>
+                <th th:text="#{cart.lineTotal}">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="line : ${order.lines}">
+                <td th:text="${line.name}">Carrots</td>
+                <td th:text="|${#numbers.formatDecimal(line.unitPrice, 1, 2)} €|">0.00 €</td>
+                <td th:text="${line.quantity}">1</td>
+                <td th:text="|${#numbers.formatDecimal(line.total, 1, 2)} €|">0.00 €</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="price">
+        <span th:text="#{order.total}">Order total</span> :
+        <span th:text="|${#numbers.formatDecimal(order.total, 1, 2)} €|">0.00 €</span>
+    </p>
+
+    <!-- action and not th:action: the CSRF token must not be sent to PayPal -->
+    <form th:if="${order.paymentStatus == 'PENDING'}" method="post"
+          action="https://www.sandbox.paypal.com/cgi-bin/webscr">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="charset" value="utf-8">
+        <input type="hidden" name="business" th:value="${sellerEmail}">
+        <input type="hidden" name="item_name" th:value="|CourtCircuit - #{order.number} ${order.id}|">
+        <input type="hidden" name="amount" th:value="${order.total}">
+        <input type="hidden" name="currency_code" value="EUR">
+        <input type="hidden" name="no_shipping" value="1">
+        <input type="hidden" name="lc" th:value="${#locale.language == 'fr'} ? 'fr_BE' : 'en_US'">
+        <!-- rm=1: PayPal comes back with GET -->
+        <input type="hidden" name="rm" value="1">
+        <input type="hidden" name="return" th:value="|${paymentUrl}/success|">
+        <input type="hidden" name="cancel_return" th:value="|${paymentUrl}/cancel|">
+        <button type="submit" th:text="#{payment.pay}">Pay with PayPal</button>
+    </form>
+
+    <h2 th:text="#{order.address}">Delivery address</h2>
+    <p>
+        <span th:text="|${order.recipientFirstName} ${order.recipientLastName}|">Alice Martin</span><br>
+        <span th:text="|${order.deliveryStreetName} ${order.deliveryNumInStreet}|">Rue des Lilas 34</span>
+        <span th:if="${order.deliveryBox}" th:text="|/ ${order.deliveryBox}|">/ 2</span><br>
+        <span th:text="|${order.deliveryLocality.zipCode} ${order.deliveryLocality.name}|">5000 Namur</span>
+    </p>
+</main>
+
+</body>
+</html>

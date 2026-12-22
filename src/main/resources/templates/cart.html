@@ -53,6 +53,8 @@
         <span th:text="|${#numbers.formatDecimal(total, 1, 2)} €|">0.00 €</span>
     </p>
 
+    <p th:unless="${lines.isEmpty()}"><a th:href="@{/order}" th:text="#{cart.order}">Order</a></p>
+
     <p><a th:href="@{/categories}" th:text="#{cart.continue}">Continue shopping</a></p>
 </main>
 

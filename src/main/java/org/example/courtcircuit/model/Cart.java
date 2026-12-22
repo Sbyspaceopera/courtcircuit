@@ -33,4 +33,8 @@ public class Cart implements Serializable {
     public void removeProduct(Integer productId) {
         quantities.remove(productId);
     }
+
+    public void clear() {
+        quantities.clear();
+    }
 }
