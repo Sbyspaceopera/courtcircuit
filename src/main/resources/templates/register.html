@@ -51,6 +51,11 @@
                     <input type="tel" th:field="*{phone}" autocomplete="tel" required>
                     <span class="error" th:errors="*{phone}"></span>
                 </p>
+                <p>
+                    <label for="company" th:text="#{register.company}">Company (optional)</label><br>
+                    <input type="text" th:field="*{company}" autocomplete="organization">
+                    <span class="error" th:errors="*{company}"></span>
+                </p>
             </div>
             <div>
                 <h2 th:text="#{register.address}">Your address</h2>

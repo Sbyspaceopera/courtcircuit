@@ -38,6 +38,7 @@ public class AccountService {
         form.setLastName(client.getLastName());
         form.setEmail(client.getEmail());
         form.setPhone(client.getPhone());
+        form.setCompany(client.getCompany());
         form.setStreetName(client.getStreetName());
         form.setNumInStreet(client.getNumInStreet());
         form.setBox(client.getBox());
@@ -54,6 +55,7 @@ public class AccountService {
         client.setLastName(form.getLastName());
         client.setEmail(form.getEmail());
         client.setPhone(form.getPhone());
+        client.setCompany(form.getCompany() == null || form.getCompany().isBlank() ? null : form.getCompany());
         client.setStreetName(form.getStreetName());
         client.setNumInStreet(form.getNumInStreet());
         client.setBox(form.getBox() == null || form.getBox().isBlank() ? null : form.getBox());

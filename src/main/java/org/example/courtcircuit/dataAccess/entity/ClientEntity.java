@@ -36,6 +36,9 @@ public class ClientEntity {
     @Column(name = "phone")
     private String phone;
 
+    @Column(name = "company")
+    private String company;
+
     @Column(name = "street_name")
     private String streetName;
 
@@ -106,6 +109,14 @@ public class ClientEntity {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getCompany() {
+        return company;
+    }
+
+    public void setCompany(String company) {
+        this.company = company;
     }
 
     public String getStreetName() {
