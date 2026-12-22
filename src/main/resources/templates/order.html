@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<main layout:fragment="main-content">
+    <h1 th:text="#{order.title}">Confirm your order</h1>
+
+    <table class="cart">
+        <thead>
+            <tr>
+                <th th:text="#{cart.product}">Product</th>
+                <th th:text="#{cart.unitPrice}">Unit price</th>
+                <th th:text="#{cart.quantity}">Quantity</th>
+                <th th:text="#{cart.lineTotal}">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="line : ${lines}">
+                <td th:text="${line.product.name}">Carrots</td>
+                <td th:text="|${#numbers.formatDecimal(line.product.unitPrice, 1, 2)} €|">0.00 €</td>
+                <td th:text="${line.quantity}">1</td>
+                <td th:text="|${#numbers.formatDecimal(line.total, 1, 2)} €|">0.00 €</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="price">
+        <span th:text="#{cart.total}">Cart total</span> :
+        <span th:text="|${#numbers.formatDecimal(total, 1, 2)} €|">0.00 €</span>
+    </p>
+
+    <p><a th:href="@{/cart}" th:text="#{order.backToCart}">Change my cart</a></p>
+
+    <h2 th:text="#{order.address}">Delivery address</h2>
+
+    <form th:action="@{/order}" th:object="${orderForm}" method="post">
+        <p>
+            <label for="recipientFirstName" th:text="#{register.firstName}">First name</label><br>
+            <input type="text" th:field="*{recipientFirstName}" required>
+            <span class="error" th:errors="*{recipientFirstName}"></span>
+        </p>
+        <p>
+            <label for="recipientLastName" th:text="#{register.lastName}">Last name</label><br>
+            <input type="text" th:field="*{recipientLastName}" required>
+            <span class="error" th:errors="*{recipientLastName}"></span>
+        </p>
+        <p>
+            <label for="streetName" th:text="#{register.streetName}">Street</label><br>
+            <input type="text" th:field="*{streetName}" required>
+            <span class="error" th:errors="*{streetName}"></span>
+        </p>
+        <p>
+            <label for="numInStreet" th:text="#{register.numInStreet}">Number</label><br>
+            <input type="text" th:field="*{numInStreet}" required>
+            <span class="error" th:errors="*{numInStreet}"></span>
+        </p>
+        <p>
+            <label for="box" th:text="#{register.box}">Box (optional)</label><br>
+            <input type="text" th:field="*{box}">
+            <span class="error" th:errors="*{box}"></span>
+        </p>
+        <p>
+            <label for="localityId" th:text="#{register.locality}">City</label><br>
+            <select th:field="*{localityId}" required>
+                <option th:each="locality : ${localities}"
+                        th:value="${locality.id}"
+                        th:text="|${locality.zipCode} ${locality.name} (${locality.country})|">5000 Namur</option>
+            </select>
+            <span class="error" th:errors="*{localityId}"></span>
+        </p>
+        <button type="submit" th:text="#{order.confirm}">Confirm the order</button>
+    </form>
+</main>
+
+</body>
+</html>

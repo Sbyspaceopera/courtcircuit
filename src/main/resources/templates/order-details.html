@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<main layout:fragment="main-content">
+    <h1><span th:text="#{order.number}">Order no.</span> <span th:text="${order.id}">1</span></h1>
+
+    <p><strong th:text="#{order.status}">Payment</strong> :
+       <span th:text="#{${'order.status.' + order.paymentStatus}}">Pending</span></p>
+
+    <table class="cart">
+        <thead>
+            <tr>
+                <th th:text="#{cart.product}">Product</th>
+                <th th:text="#{cart.unitPrice}">Unit price</th>
+                <th th:text="#{cart.quantity}">Quantity</th>
+                <th th:text="#{cart.lineTotal}">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="line : ${order.lines}">
+                <td th:text="${line.name}">Carrots</td>
+                <td th:text="|${#numbers.formatDecimal(line.unitPrice, 1, 2)} €|">0.00 €</td>
+                <td th:text="${line.quantity}">1</td>
+                <td th:text="|${#numbers.formatDecimal(line.total, 1, 2)} €|">0.00 €</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="price">
+        <span th:text="#{order.total}">Order total</span> :
+        <span th:text="|${#numbers.formatDecimal(order.total, 1, 2)} €|">0.00 €</span>
+    </p>
+
+    <h2 th:text="#{order.address}">Delivery address</h2>
+    <p>
+        <span th:text="|${order.recipientFirstName} ${order.recipientLastName}|">Alice Martin</span><br>
+        <span th:text="|${order.deliveryStreetName} ${order.deliveryNumInStreet}|">Rue des Lilas 34</span>
+        <span th:if="${order.deliveryBox}" th:text="|/ ${order.deliveryBox}|">/ 2</span><br>
+        <span th:text="|${order.deliveryLocality.zipCode} ${order.deliveryLocality.name}|">5000 Namur</span>
+    </p>
+</main>
+
+</body>
+</html>
