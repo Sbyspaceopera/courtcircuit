@@ -58,4 +58,17 @@ class CategoryAndProductServiceTests {
 
         assertSame(products, categoryAndProductService.getProductsByCategory("fruit", Locale.GERMAN));
     }
+
+    @Test
+    void getProductUsesIdAndLanguage() {
+        Product product = new Product();
+        when(productDataAccess.findById(1, "fr")).thenReturn(product);
+
+        assertSame(product, categoryAndProductService.getProduct(1, Locale.FRENCH));
+    }
+
+    @Test
+    void getProductReturnsNullWhenUnknown() {
+        assertNull(categoryAndProductService.getProduct(999, Locale.ENGLISH));
+    }
 }

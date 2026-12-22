@@ -41,6 +41,11 @@ public class CategoryAndProductService {
         return productDataAccess.getProductsByCategory(categoryCode, languageCode(locale));
     }
 
+    // Returns null when the product does not exist
+    public Product getProduct(Integer id, Locale locale) {
+        return productDataAccess.findById(id, languageCode(locale));
+    }
+
     // Translations exist only in English and French
     String languageCode(Locale locale) {
         String language = locale.getLanguage();
