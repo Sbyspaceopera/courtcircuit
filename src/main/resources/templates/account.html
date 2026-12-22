@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<main layout:fragment="main-content">
+    <h1 th:text="#{nav.account}">My account</h1>
+
+    <p th:if="${param.saved}" role="status" th:text="#{account.saved}">Your changes have been saved.</p>
+
+    <form th:action="@{/account}" th:object="${accountForm}" method="post">
+        <div class="columns">
+            <div>
+                <h2 th:text="#{register.info-header}">Your information</h2>
+                <p>
+                    <label for="firstName" th:text="#{register.firstName}">First name</label><br>
+                    <input type="text" th:field="*{firstName}" autocomplete="given-name" required>
+                    <span class="error" th:errors="*{firstName}"></span>
+                </p>
+                <p>
+                    <label for="lastName" th:text="#{register.lastName}">Last name</label><br>
+                    <input type="text" th:field="*{lastName}" autocomplete="family-name" required>
+                    <span class="error" th:errors="*{lastName}"></span>
+                </p>
+                <p>
+                    <label for="email" th:text="#{register.email}">Email</label><br>
+                    <input type="email" th:field="*{email}" autocomplete="email" required>
+                    <span class="error" th:errors="*{email}"></span>
+                </p>
+                <p>
+                    <label for="phone" th:text="#{register.phone}">Phone</label><br>
+                    <input type="tel" th:field="*{phone}" autocomplete="tel" required>
+                    <span class="error" th:errors="*{phone}"></span>
+                </p>
+            </div>
+            <div>
+                <h2 th:text="#{register.address}">Your address</h2>
+                <p>
+                    <label for="streetName" th:text="#{register.streetName}">Street</label><br>
+                    <input type="text" th:field="*{streetName}" required>
+                    <span class="error" th:errors="*{streetName}"></span>
+                </p>
+                <p>
+                    <label for="numInStreet" th:text="#{register.numInStreet}">Number</label><br>
+                    <input type="text" th:field="*{numInStreet}" required>
+                    <span class="error" th:errors="*{numInStreet}"></span>
+                </p>
+                <p>
+                    <label for="box" th:text="#{register.box}">Box (optional)</label><br>
+                    <input type="text" th:field="*{box}">
+                    <span class="error" th:errors="*{box}"></span>
+                </p>
+                <p>
+                    <label for="localityId" th:text="#{register.locality}">City</label><br>
+                    <select th:field="*{localityId}" required>
+                        <option th:each="locality : ${localities}"
+                                th:value="${locality.id}"
+                                th:text="|${locality.zipCode} ${locality.name} (${locality.country})|">5000 Namur</option>
+                    </select>
+                    <span class="error" th:errors="*{localityId}"></span>
+                </p>
+            </div>
+        </div>
+        <button type="submit" th:text="#{account.submit}">Save</button>
+    </form>
+</main>
+
+</body>
+</html>

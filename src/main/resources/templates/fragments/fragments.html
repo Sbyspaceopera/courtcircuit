@@ -22,7 +22,7 @@
         </th:block>
 
         <th:block sec:authorize="isAuthenticated()">
-            <span th:text="#{banner.welcome}">Welcome</span>
+            <span th:text="#{banner.welcome(${#authentication.name})}">Welcome</span>
             <a th:href="@{/account}" th:text="#{nav.account}">My account</a>
             <form th:action="@{/logout}" method="post">
                 <button type="submit" th:text="#{nav.logout}">Log out</button>
