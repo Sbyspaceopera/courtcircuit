@@ -10,9 +10,9 @@
 
     <nav>
         <a th:href="@{/}" th:text="#{nav.home}">Home</a>
-        <a th:href="@{/catalog}" th:text="#{nav.catalog}">Catalog</a>
-        <a th:href="@{/categories}" th:text="#{nav.categories}">Categories</a>
+        <a th:href="@{/categories}" th:text="#{nav.catalog}">Catalog</a>
         <a th:href="@{/cart}" th:text="#{nav.cart}">Cart</a>
+        <a th:href="@{/about}" th:text="#{nav.about}">About us</a>
     </nav>
 
     <div class="user">
@@ -29,8 +29,9 @@
             </form>
         </th:block>
 
-        <a th:href="@{''(lang='en')}">EN</a>
-        <a th:href="@{''(lang='fr')}">FR</a>
+        <!-- Keep the current category when the language changes -->
+        <a th:href="${category != null} ? @{''(category=${category.code},lang='en')} : @{''(lang='en')}">EN</a>
+        <a th:href="${category != null} ? @{''(category=${category.code},lang='fr')} : @{''(lang='fr')}">FR</a>
     </div>
 </header>
 

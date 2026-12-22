@@ -49,7 +49,7 @@ public class AccountController {
     }
 
     private String showForm(Model model) {
-        model.addAttribute("title", "My account");
+        model.addAttribute("title", "nav.account");
         model.addAttribute("localities", accountService.getLocalities());
 
         return "account";

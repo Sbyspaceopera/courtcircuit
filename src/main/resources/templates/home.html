@@ -10,7 +10,7 @@
 
 <main layout:fragment="main-content">
     <h1 th:text="#{home.message}">Welcome</h1>
-    <img src="images/CourtCircuit.webp" alt="#{home.logo}" height="300px">
+    <img th:src="@{/images/CourtCircuit.webp}" th:alt="#{home.logo}" height="300">
 </main>
 
 </body>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<main layout:fragment="main-content">
+    <h1 th:text="#{about.title}">About CourtCircuit</h1>
+    <p th:text="#{about.intro}">Introduction</p>
+
+    <h2 th:text="#{about.mission.title}">Our mission</h2>
+    <p th:text="#{about.mission.text}">Mission</p>
+
+    <h2 th:text="#{about.producers.title}">Our producers</h2>
+    <p th:text="#{about.producers.text}">Producers</p>
+
+    <h2 th:text="#{about.how.title}">How does it work?</h2>
+    <ol>
+        <li th:text="#{about.how.choose}">Choose</li>
+        <li th:text="#{about.how.order}">Order</li>
+        <li th:text="#{about.how.pay}">Pay</li>
+    </ol>
+
+    <p><a th:href="@{/categories}" th:text="#{about.catalog}">See our products</a></p>
+</main>
+
+</body>
+</html>

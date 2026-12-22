@@ -19,7 +19,7 @@ public class CategoryController {
 
     @GetMapping("/categories")
     public String categories(Model model, Locale locale) {
-        model.addAttribute("title", "Categories");
+        model.addAttribute("title", "categories.title");
         model.addAttribute("categories", categoryAndProductService.getCategories(locale));
 
         return "categories";

@@ -38,7 +38,7 @@ public class CartController {
                            Model model, Locale locale) {
         List<CartLine> lines = cartService.getLines(cart, locale);
 
-        model.addAttribute("title", "Cart");
+        model.addAttribute("title", "nav.cart");
         model.addAttribute("lines", lines);
         model.addAttribute("total", cartService.getTotal(lines));
 
