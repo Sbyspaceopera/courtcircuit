@@ -36,7 +36,7 @@ public class RegisterForm {
     private String email;
 
     @NotBlank
-    @Pattern(regexp = "\\+?[0-9 ]{8,20}")
+    @Pattern(regexp = "\\+?[0-9]( ?[0-9]){7,14}")
     private String phone;
 
     @NotBlank

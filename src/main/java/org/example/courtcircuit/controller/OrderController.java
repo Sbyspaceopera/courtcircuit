@@ -100,7 +100,7 @@ public class OrderController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
 
-        model.addAttribute("title", "Order");
+        model.addAttribute("title", "order.details");
         model.addAttribute("order", order);
         model.addAttribute("sellerEmail", sellerEmail);
         // PayPal needs full addresses, e.g. http://localhost:8080/payment/4
@@ -112,7 +112,7 @@ public class OrderController {
     }
 
     private String showSummary(Model model, List<CartLine> lines) {
-        model.addAttribute("title", "Order");
+        model.addAttribute("title", "order.title");
         model.addAttribute("lines", lines);
         model.addAttribute("total", cartService.getTotal(lines));
         model.addAttribute("localities", orderService.getLocalities());

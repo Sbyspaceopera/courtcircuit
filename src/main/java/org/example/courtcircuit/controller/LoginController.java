@@ -12,7 +12,7 @@ public class LoginController {
     // No POST method: Spring Security handles the form submission
     @GetMapping
     public String login(Model model) {
-        model.addAttribute("title", "Login");
+        model.addAttribute("title", "login.title");
 
         return "login";
     }

@@ -78,7 +78,7 @@ public class RegisterController {
     }
 
     private String showForm(Model model) {
-        model.addAttribute("title", "Sign up");
+        model.addAttribute("title", "register.title");
         model.addAttribute("localities", registerService.getLocalities());
 
         return "register";

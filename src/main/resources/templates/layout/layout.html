@@ -1,12 +1,13 @@
 <!--Adapté des labos par claude opus 5.5 -->
 <!DOCTYPE html>
-<html lang="en"
+<html lang="en" th:lang="${#locale.language}"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${title}">CourtCircuit</title>
+    <!-- title is a translation key, or directly a name (product, category) -->
+    <title th:text="${#messages.msgOrNull(title) ?: title}">CourtCircuit</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="icon" type="image/webp" th:href="@{/images/CourtCircuit.webp}">
 </head>

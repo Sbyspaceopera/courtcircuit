@@ -26,7 +26,7 @@ public class CatalogController {
     public String catalog(Model model, Locale locale,
                           @RequestParam(name = "category", required = false) String categoryCode) {
         if (categoryCode == null) {
-            model.addAttribute("title", "Catalog");
+            model.addAttribute("title", "nav.catalog");
             model.addAttribute("products", categoryAndProductService.getProducts(locale));
 
             return "catalog";
