@@ -1,10 +1,8 @@
 package org.example.courtcircuit.controller;
 
-import jakarta.validation.Valid;
 import org.example.courtcircuit.model.Cart;
 import org.example.courtcircuit.model.CartLine;
 import org.example.courtcircuit.model.Order;
-import org.example.courtcircuit.model.OrderForm;
 import org.example.courtcircuit.service.CartService;
 import org.example.courtcircuit.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +10,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -58,15 +55,17 @@ public class OrderController {
             return "redirect:/cart";
         }
 
-        model.addAttribute("orderForm", orderService.createForm(principal.getName()));
+        model.addAttribute("title", "order.title");
+        model.addAttribute("lines", lines);
+        model.addAttribute("total", cartService.getTotal(lines));
+        model.addAttribute("client", orderService.getClient(principal.getName()));
 
-        return showSummary(model, lines);
+        return "order";
     }
 
     @PostMapping
     public String confirmOrder(@ModelAttribute(name = CartController.CART, binding = false) Cart cart,
-                               @Valid @ModelAttribute("orderForm") OrderForm form,
-                               BindingResult errors, Model model, Locale locale, Principal principal) {
+                               Locale locale, Principal principal) {
         List<CartLine> lines = cartService.getLines(cart, locale);
 
         if (lines.isEmpty()) {
@@ -77,15 +76,7 @@ public class OrderController {
             return "redirect:/cart?error";
         }
 
-        if (!errors.hasFieldErrors("localityId") && !orderService.localityExists(form.getLocalityId())) {
-            errors.rejectValue("localityId", "UnknownLocality");
-        }
-
-        if (errors.hasErrors()) {
-            return showSummary(model, lines);
-        }
-
-        Order order = orderService.placeOrder(principal.getName(), form, lines);
+        Order order = orderService.placeOrder(principal.getName(), lines);
 
         cart.clear();
 
@@ -109,14 +100,5 @@ public class OrderController {
                 .toUriString());
 
         return "order-details";
-    }
-
-    private String showSummary(Model model, List<CartLine> lines) {
-        model.addAttribute("title", "order.title");
-        model.addAttribute("lines", lines);
-        model.addAttribute("total", cartService.getTotal(lines));
-        model.addAttribute("localities", orderService.getLocalities());
-
-        return "order";
     }
 }

@@ -1,13 +1,10 @@
 package org.example.courtcircuit.service;
 
 import org.example.courtcircuit.dataAccess.dao.ClientDataAccess;
-import org.example.courtcircuit.dataAccess.dao.LocalityDataAccess;
 import org.example.courtcircuit.dataAccess.dao.OrderDataAccess;
 import org.example.courtcircuit.model.CartLine;
 import org.example.courtcircuit.model.Client;
-import org.example.courtcircuit.model.Locality;
 import org.example.courtcircuit.model.Order;
-import org.example.courtcircuit.model.OrderForm;
 import org.example.courtcircuit.model.OrderLine;
 import org.example.courtcircuit.model.Product;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,40 +16,19 @@ import java.util.List;
 @Service
 public class OrderService {
     private final ClientDataAccess clientDataAccess;
-    private final LocalityDataAccess localityDataAccess;
     private final OrderDataAccess orderDataAccess;
     private final PayPalService payPalService;
 
     @Autowired
-    public OrderService(ClientDataAccess clientDataAccess, LocalityDataAccess localityDataAccess,
-                        OrderDataAccess orderDataAccess, PayPalService payPalService) {
+    public OrderService(ClientDataAccess clientDataAccess, OrderDataAccess orderDataAccess,
+                        PayPalService payPalService) {
         this.clientDataAccess = clientDataAccess;
-        this.localityDataAccess = localityDataAccess;
         this.orderDataAccess = orderDataAccess;
         this.payPalService = payPalService;
     }
 
-    public List<Locality> getLocalities() {
-        return localityDataAccess.getLocalities();
-    }
-
-    // Delivery form filled with the address of the client
-    public OrderForm createForm(String login) {
-        Client client = clientDataAccess.findByLogin(login);
-        OrderForm form = new OrderForm();
-
-        form.setRecipientFirstName(client.getFirstName());
-        form.setRecipientLastName(client.getLastName());
-        form.setStreetName(client.getStreetName());
-        form.setNumInStreet(client.getNumInStreet());
-        form.setBox(client.getBox());
-        form.setLocalityId(client.getLocality().getId());
-
-        return form;
-    }
-
-    public boolean localityExists(Integer localityId) {
-        return localityDataAccess.findById(localityId) != null;
+    public Client getClient(String login) {
+        return clientDataAccess.findByLogin(login);
     }
 
     // A product can run out of stock while it is in the cart
@@ -66,19 +42,20 @@ public class OrderService {
         return true;
     }
 
-    // Saves the order before it is paid
-    public Order placeOrder(String login, OrderForm form, List<CartLine> cartLines) {
+    // Saves the order before it is paid, delivered to the address of the client
+    public Order placeOrder(String login, List<CartLine> cartLines) {
+        Client client = clientDataAccess.findByLogin(login);
         Order order = new Order();
 
         order.setCreationTime(OffsetDateTime.now());
         order.setPaymentStatus(Order.PENDING);
-        order.setClient(clientDataAccess.findByLogin(login));
-        order.setRecipientFirstName(form.getRecipientFirstName());
-        order.setRecipientLastName(form.getRecipientLastName());
-        order.setDeliveryStreetName(form.getStreetName());
-        order.setDeliveryNumInStreet(form.getNumInStreet());
-        order.setDeliveryBox(form.getBox() == null || form.getBox().isBlank() ? null : form.getBox());
-        order.setDeliveryLocality(localityDataAccess.findById(form.getLocalityId()));
+        order.setClient(client);
+        order.setRecipientFirstName(client.getFirstName());
+        order.setRecipientLastName(client.getLastName());
+        order.setDeliveryStreetName(client.getStreetName());
+        order.setDeliveryNumInStreet(client.getNumInStreet());
+        order.setDeliveryBox(client.getBox());
+        order.setDeliveryLocality(client.getLocality());
 
         for (CartLine cartLine : cartLines) {
             order.getLines().add(createLine(cartLine));

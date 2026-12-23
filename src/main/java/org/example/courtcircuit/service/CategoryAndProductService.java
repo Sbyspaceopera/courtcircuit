@@ -7,7 +7,6 @@ import org.example.courtcircuit.model.Product;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -23,64 +22,25 @@ public class CategoryAndProductService {
     }
 
     public List<Category> getCategories(Locale locale) {
-        String language = languageCode(locale);
-        List<Category> categories = new ArrayList<>(categoryDataAccess.getCategories(language));
-
-        // Add the categories that are translated only in the other language
-        for (Category other : categoryDataAccess.getCategories(otherLanguage(language))) {
-            if (categories.stream().noneMatch(category -> category.getCode().equals(other.getCode()))) {
-                categories.add(other);
-            }
-        }
-
-        return categories;
+        return categoryDataAccess.getCategories(languageCode(locale));
     }
 
     // Returns null when the category does not exist
     public Category getCategory(String code, Locale locale) {
-        String language = languageCode(locale);
-        Category category = categoryDataAccess.findByCode(code, language);
-
-        return category != null ? category : categoryDataAccess.findByCode(code, otherLanguage(language));
+        return categoryDataAccess.findByCode(code, languageCode(locale));
     }
 
     public List<Product> getProducts(Locale locale) {
-        String language = languageCode(locale);
-
-        return addMissingProducts(productDataAccess.getProducts(language),
-                productDataAccess.getProducts(otherLanguage(language)));
+        return productDataAccess.getProducts(languageCode(locale));
     }
 
     public List<Product> getProductsByCategory(String categoryCode, Locale locale) {
-        String language = languageCode(locale);
-
-        return addMissingProducts(productDataAccess.getProductsByCategory(categoryCode, language),
-                productDataAccess.getProductsByCategory(categoryCode, otherLanguage(language)));
+        return productDataAccess.getProductsByCategory(categoryCode, languageCode(locale));
     }
 
     // Returns null when the product does not exist
     public Product getProduct(Integer id, Locale locale) {
-        String language = languageCode(locale);
-        Product product = productDataAccess.findById(id, language);
-
-        return product != null ? product : productDataAccess.findById(id, otherLanguage(language));
-    }
-
-    // Add the products that are translated only in the other language
-    private List<Product> addMissingProducts(List<Product> products, List<Product> otherProducts) {
-        List<Product> allProducts = new ArrayList<>(products);
-
-        for (Product other : otherProducts) {
-            if (allProducts.stream().noneMatch(product -> product.getId().equals(other.getId()))) {
-                allProducts.add(other);
-            }
-        }
-
-        return allProducts;
-    }
-
-    private String otherLanguage(String language) {
-        return language.equals("fr") ? "en" : "fr";
+        return productDataAccess.findById(id, languageCode(locale));
     }
 
     // Translations exist only in English and French: English for any other language

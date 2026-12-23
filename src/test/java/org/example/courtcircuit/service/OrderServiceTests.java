@@ -1,12 +1,10 @@
 package org.example.courtcircuit.service;
 
 import org.example.courtcircuit.dataAccess.dao.ClientDataAccess;
-import org.example.courtcircuit.dataAccess.dao.LocalityDataAccess;
 import org.example.courtcircuit.dataAccess.dao.OrderDataAccess;
 import org.example.courtcircuit.model.CartLine;
 import org.example.courtcircuit.model.Client;
 import org.example.courtcircuit.model.Order;
-import org.example.courtcircuit.model.OrderForm;
 import org.example.courtcircuit.model.Product;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -36,9 +34,6 @@ class OrderServiceTests {
     private ClientDataAccess clientDataAccess;
 
     @Mock
-    private LocalityDataAccess localityDataAccess;
-
-    @Mock
     private OrderDataAccess orderDataAccess;
 
     @Mock
@@ -54,6 +49,7 @@ class OrderServiceTests {
     void setUp() {
         alice = new Client();
         alice.setLogin("alice");
+        alice.setStreetName("Rue des Lilas");
 
         carrots = new Product();
         carrots.setId(1);
@@ -66,12 +62,13 @@ class OrderServiceTests {
     void placeOrderSavesPendingOrderWithCopiedNameAndPrice() {
         when(clientDataAccess.findByLogin("alice")).thenReturn(alice);
 
-        orderService.placeOrder("alice", new OrderForm(), List.of(new CartLine(carrots, 3)));
+        orderService.placeOrder("alice", List.of(new CartLine(carrots, 3)));
 
         ArgumentCaptor<Order> saved = ArgumentCaptor.forClass(Order.class);
         verify(orderDataAccess).save(saved.capture());
         assertEquals(Order.PENDING, saved.getValue().getPaymentStatus());
         assertSame(alice, saved.getValue().getClient());
+        assertEquals("Rue des Lilas", saved.getValue().getDeliveryStreetName());
         assertEquals("Carottes", saved.getValue().getLines().get(0).getName());
         assertEquals(new BigDecimal("7.20"), saved.getValue().getTotal());
     }

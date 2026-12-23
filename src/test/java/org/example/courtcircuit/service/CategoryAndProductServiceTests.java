@@ -68,33 +68,6 @@ class CategoryAndProductServiceTests {
     }
 
     @Test
-    void getProductUsesOtherLanguageWhenTranslationIsMissing() {
-        Product product = new Product();
-        when(productDataAccess.findById(1, "en")).thenReturn(null);
-        when(productDataAccess.findById(1, "fr")).thenReturn(product);
-
-        assertSame(product, categoryAndProductService.getProduct(1, Locale.ENGLISH));
-    }
-
-    @Test
-    void getProductsAddsOnlyMissingTranslations() {
-        Product apples = createProduct(1);
-        Product pommes = createProduct(1);
-        Product poires = createProduct(2);
-        when(productDataAccess.getProducts("en")).thenReturn(List.of(apples));
-        when(productDataAccess.getProducts("fr")).thenReturn(List.of(pommes, poires));
-
-        assertEquals(List.of(apples, poires), categoryAndProductService.getProducts(Locale.ENGLISH));
-    }
-
-    private Product createProduct(Integer id) {
-        Product product = new Product();
-        product.setId(id);
-
-        return product;
-    }
-
-    @Test
     void getProductReturnsNullWhenUnknown() {
         assertNull(categoryAndProductService.getProduct(999, Locale.ENGLISH));
     }
