@@ -21,6 +21,8 @@ public class MainConfiguration implements WebMvcConfigurer {
         messageSource.setDefaultEncoding("UTF-8");
         messageSource.setBasenames("translations/general", "translations/errors");
         messageSource.setUseCodeAsDefaultMessage(true);
+        // Unknown language: English, and not the language of the computer
+        messageSource.setDefaultLocale(Locale.ENGLISH);
 
         return messageSource;
     }
@@ -30,6 +32,8 @@ public class MainConfiguration implements WebMvcConfigurer {
         LocaleChangeInterceptor interceptor = new LocaleChangeInterceptor();
 
         interceptor.setParamName("lang");
+        // ?lang=<something invalid> is ignored instead of causing an error
+        interceptor.setIgnoreInvalidLocale(true);
         registry.addInterceptor(interceptor);
     }
 
