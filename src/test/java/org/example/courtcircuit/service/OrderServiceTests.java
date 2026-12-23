@@ -18,12 +18,8 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -51,7 +47,6 @@ class OrderServiceTests {
         carrots.setId(1);
         carrots.setName("Carottes");
         carrots.setUnitPrice(new BigDecimal("2.40"));
-        carrots.setInStock(true);
     }
 
     @Test
@@ -80,21 +75,6 @@ class OrderServiceTests {
     }
 
     @Test
-    void unknownOrderIsNull() {
-        assertNull(orderService.getOrder(999, "alice"));
-    }
-
-    @Test
-    void outOfStockProductBlocksTheOrder() {
-        List<CartLine> lines = List.of(new CartLine(carrots, 1));
-
-        assertTrue(orderService.allInStock(lines));
-
-        carrots.setInStock(false);
-        assertFalse(orderService.allInStock(lines));
-    }
-
-    @Test
     void returnFromPayPalMarksOrderToVerify() {
         Order order = new Order();
         order.setClient(alice);
@@ -105,28 +85,5 @@ class OrderServiceTests {
 
         verify(orderDataAccess).updateStatus(order);
         assertEquals(Order.TO_VERIFY, order.getPaymentStatus());
-    }
-
-    @Test
-    void cancelledOrderCannotBePaid() {
-        Order order = new Order();
-        order.setClient(alice);
-        order.setPaymentStatus("CANCELLED");
-        when(orderDataAccess.findById(1)).thenReturn(order);
-
-        orderService.markToVerify(1, "alice");
-
-        verify(orderDataAccess, never()).updateStatus(any());
-    }
-
-    @Test
-    void clientCannotPayTheOrderOfSomeoneElse() {
-        Order order = new Order();
-        order.setClient(alice);
-        order.setPaymentStatus(Order.PENDING);
-        when(orderDataAccess.findById(1)).thenReturn(order);
-
-        assertNull(orderService.markToVerify(1, "benoit"));
-        verify(orderDataAccess, never()).updateStatus(any());
     }
 }

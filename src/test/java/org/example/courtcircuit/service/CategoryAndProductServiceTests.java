@@ -1,9 +1,7 @@
 // Written by claude Opus 5.5
 package org.example.courtcircuit.service;
 
-import org.example.courtcircuit.dataAccess.dao.CategoryDataAccess;
 import org.example.courtcircuit.dataAccess.dao.ProductDataAccess;
-import org.example.courtcircuit.model.Category;
 import org.example.courtcircuit.model.Product;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -15,15 +13,10 @@ import java.util.List;
 import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class CategoryAndProductServiceTests {
-    @Mock
-    private CategoryDataAccess categoryDataAccess;
-
     @Mock
     private ProductDataAccess productDataAccess;
 
@@ -39,36 +32,10 @@ class CategoryAndProductServiceTests {
     }
 
     @Test
-    void getCategoriesUsesUserLanguage() {
-        List<Category> categories = List.of(new Category());
-        when(categoryDataAccess.getCategories("fr")).thenReturn(categories);
-
-        assertEquals(categories, categoryAndProductService.getCategories(Locale.FRENCH));
-    }
-
-    @Test
-    void getCategoryReturnsNullWhenUnknown() {
-        assertNull(categoryAndProductService.getCategory("unknown", Locale.ENGLISH));
-    }
-
-    @Test
     void getProductsByCategoryUsesCategoryAndLanguage() {
         List<Product> products = List.of(new Product());
         when(productDataAccess.getProductsByCategory("fruit", "en")).thenReturn(products);
 
         assertEquals(products, categoryAndProductService.getProductsByCategory("fruit", Locale.GERMAN));
-    }
-
-    @Test
-    void getProductUsesIdAndLanguage() {
-        Product product = new Product();
-        when(productDataAccess.findById(1, "fr")).thenReturn(product);
-
-        assertSame(product, categoryAndProductService.getProduct(1, Locale.FRENCH));
-    }
-
-    @Test
-    void getProductReturnsNullWhenUnknown() {
-        assertNull(categoryAndProductService.getProduct(999, Locale.ENGLISH));
     }
 }

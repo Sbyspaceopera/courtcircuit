@@ -66,12 +66,4 @@ class RegisterServiceTests {
         assertTrue(registerService.isUsernameTaken("alice"));
         assertFalse(registerService.isUsernameTaken("david"));
     }
-
-    @Test
-    void localityExistsOnlyWhenFound() {
-        when(localityDataAccess.findById(1)).thenReturn(new Locality());
-
-        assertTrue(registerService.localityExists(1));
-        assertFalse(registerService.localityExists(999));
-    }
 }

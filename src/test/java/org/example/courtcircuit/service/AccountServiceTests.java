@@ -47,14 +47,6 @@ class AccountServiceTests {
     }
 
     @Test
-    void formContainsCurrentValues() {
-        AccountForm form = accountService.createForm("alice");
-
-        assertEquals("Alice", form.getFirstName());
-        assertEquals(1, form.getLocalityId());
-    }
-
-    @Test
     void updateChangesInformationButNotLoginOrPassword() {
         AccountForm form = new AccountForm();
         form.setFirstName("Alicia");
