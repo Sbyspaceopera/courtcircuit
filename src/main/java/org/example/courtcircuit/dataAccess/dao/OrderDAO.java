@@ -67,12 +67,10 @@ public class OrderDAO implements OrderDataAccess {
     }
 
     @Override
-    public void updatePayment(Order order) {
+    public void updateStatus(Order order) {
         OrderEntity orderEntity = orderRepository.findById(order.getId()).orElseThrow();
 
         orderEntity.setPaymentStatus(order.getPaymentStatus());
-        orderEntity.setPaymentReference(order.getPaymentReference());
-        orderEntity.setPaymentDate(order.getPaymentDate());
         orderRepository.save(orderEntity);
     }
 }

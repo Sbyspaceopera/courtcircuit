@@ -30,4 +30,10 @@ docker compose down -v
 ### Payment
 Payments use the PayPal sandbox : no real money is involved.
 
-Set the `PAYPAL_PDT_TOKEN` environment variable to the PDT token of the seller account. Without it, orders stay pending.
+After the payment, the order is "to be verified". The seller checks the money received on PayPal, then confirms the order :
+
+```sql
+UPDATE customer_order
+SET payment_status = 'PAID', payment_reference = '<PayPal transaction id>', payment_date = NOW()
+WHERE id = <order number> AND payment_status = 'TO_VERIFY';
+```

@@ -95,7 +95,7 @@ CREATE TABLE IF NOT EXISTS customer_order (
     CONSTRAINT customer_order_locality_fk
     FOREIGN KEY (delivery_locality_id) REFERENCES locality(id),
     CONSTRAINT customer_order_payment_status_ck
-    CHECK (payment_status IN ('PENDING', 'PAID', 'FAILED', 'CANCELLED')),
+    CHECK (payment_status IN ('PENDING', 'TO_VERIFY', 'PAID', 'FAILED', 'CANCELLED')),
     CONSTRAINT customer_order_paid_details_ck
     CHECK (payment_status <> 'PAID'
            OR (payment_reference IS NOT NULL AND payment_date IS NOT NULL)),

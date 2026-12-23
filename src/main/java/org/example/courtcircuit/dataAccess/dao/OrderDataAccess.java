@@ -6,8 +6,8 @@ public interface OrderDataAccess {
     // Saves the order and all its lines, or nothing
     Order save(Order order);
 
-    // Saves only the status, the reference and the date of the payment
-    void updatePayment(Order order);
+    // Saves only the payment status
+    void updateStatus(Order order);
 
     // Returns null when the order does not exist
     Order findById(Integer id);

@@ -18,12 +18,6 @@ public class OrderEntity {
     @Column(name = "payment_status")
     private String paymentStatus;
 
-    @Column(name = "payment_reference")
-    private String paymentReference;
-
-    @Column(name = "payment_date")
-    private OffsetDateTime paymentDate;
-
     @Column(name = "recipient_first_name")
     private String recipientFirstName;
 
@@ -72,22 +66,6 @@ public class OrderEntity {
 
     public void setPaymentStatus(String paymentStatus) {
         this.paymentStatus = paymentStatus;
-    }
-
-    public String getPaymentReference() {
-        return paymentReference;
-    }
-
-    public void setPaymentReference(String paymentReference) {
-        this.paymentReference = paymentReference;
-    }
-
-    public OffsetDateTime getPaymentDate() {
-        return paymentDate;
-    }
-
-    public void setPaymentDate(OffsetDateTime paymentDate) {
-        this.paymentDate = paymentDate;
     }
 
     public String getRecipientFirstName() {

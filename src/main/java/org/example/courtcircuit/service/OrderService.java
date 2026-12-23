@@ -17,14 +17,11 @@ import java.util.List;
 public class OrderService {
     private final ClientDataAccess clientDataAccess;
     private final OrderDataAccess orderDataAccess;
-    private final PayPalService payPalService;
 
     @Autowired
-    public OrderService(ClientDataAccess clientDataAccess, OrderDataAccess orderDataAccess,
-                        PayPalService payPalService) {
+    public OrderService(ClientDataAccess clientDataAccess, OrderDataAccess orderDataAccess) {
         this.clientDataAccess = clientDataAccess;
         this.orderDataAccess = orderDataAccess;
-        this.payPalService = payPalService;
     }
 
     public Client getClient(String login) {
@@ -75,18 +72,14 @@ public class OrderService {
         return order;
     }
 
+    // The return from PayPal can be faked: the seller checks the payment, then marks the order as paid.
     // Returns null when the order does not exist or belongs to someone else.
-    // The order stays pending unless PayPal confirms the transaction.
-    public Order payOrder(Integer id, String login, String transactionId) {
+    public Order markToVerify(Integer id, String login) {
         Order order = getOrder(id, login);
 
-        // Only a pending order can be paid
-        if (order != null && order.getPaymentStatus().equals(Order.PENDING)
-                && payPalService.isPaid(transactionId, order.getTotal())) {
-            order.setPaymentStatus(Order.PAID);
-            order.setPaymentReference(transactionId);
-            order.setPaymentDate(OffsetDateTime.now());
-            orderDataAccess.updatePayment(order);
+        if (order != null && order.getPaymentStatus().equals(Order.PENDING)) {
+            order.setPaymentStatus(Order.TO_VERIFY);
+            orderDataAccess.updateStatus(order);
         }
 
         return order;

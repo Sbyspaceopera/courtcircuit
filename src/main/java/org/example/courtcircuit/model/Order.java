@@ -8,13 +8,11 @@ import java.util.List;
 public class Order {
     // Values allowed by the database
     public static final String PENDING = "PENDING";
-    public static final String PAID = "PAID";
+    public static final String TO_VERIFY = "TO_VERIFY";
 
     private Integer id;
     private OffsetDateTime creationTime;
     private String paymentStatus;
-    private String paymentReference;
-    private OffsetDateTime paymentDate;
     private String recipientFirstName;
     private String recipientLastName;
     private String deliveryStreetName;
@@ -59,22 +57,6 @@ public class Order {
 
     public void setPaymentStatus(String paymentStatus) {
         this.paymentStatus = paymentStatus;
-    }
-
-    public String getPaymentReference() {
-        return paymentReference;
-    }
-
-    public void setPaymentReference(String paymentReference) {
-        this.paymentReference = paymentReference;
-    }
-
-    public OffsetDateTime getPaymentDate() {
-        return paymentDate;
-    }
-
-    public void setPaymentDate(OffsetDateTime paymentDate) {
-        this.paymentDate = paymentDate;
     }
 
     public String getRecipientFirstName() {
