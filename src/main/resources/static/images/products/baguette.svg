@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="16" fill="#fbeed3"/>
+  <g stroke="#5b2c14" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-40 100 100)">
+      <rect fill="#d8903f" x="22" y="80" width="156" height="40" rx="20"/>
+      <path fill="#f6d9a4" d="M46 108C48 94 56 88 68 88C66 102 58 108 46 108ZM78 108C80 94 88 88 100 88C98 102 90 108 78 108ZM110 108C112 94 120 88 132 88C130 102 122 108 110 108ZM140 108C142 94 150 88 160 90C158 102 150 108 140 108Z"/>
+    </g>
+  </g>
+</svg>

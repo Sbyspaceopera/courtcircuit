@@ -153,18 +153,18 @@ VALUES
 
 INSERT INTO product ( unit_price, image_url, is_in_stock, producer_id, category_name)
 VALUES
-    (2.4, NULL, TRUE, 1, 'vegetables'),
-    (4.5, NULL, TRUE, 1, 'vegetables'),
-    (3.2, NULL, FALSE, 1, 'vegetables'),
-    (2.9, NULL, TRUE, 2, 'fruit'),
-    (3.3, NULL, TRUE, 2, 'fruit'),
-    (3.8, NULL, TRUE, 2, 'fruit'),
-    (0.95, NULL, TRUE, 3, 'dairy'),
-    (4.5, NULL, TRUE, 3, 'dairy'),
-    (1.6, NULL, TRUE, 3, 'dairy'),
-    (3.8, NULL, TRUE, 4, 'bakery'),
-    (2.3, NULL, TRUE, 4, 'bakery'),
-    (2.8, NULL, FALSE, 4, 'bakery');
+    (2.4, '/images/products/carrots.svg', TRUE, 1, 'vegetables'),
+    (4.5, '/images/products/potatoes.svg', TRUE, 1, 'vegetables'),
+    (3.2, '/images/products/tomatoes.svg', FALSE, 1, 'vegetables'),
+    (2.9, '/images/products/apples.svg', TRUE, 2, 'fruit'),
+    (3.3, '/images/products/pears.svg', TRUE, 2, 'fruit'),
+    (3.8, '/images/products/apple-juice.svg', TRUE, 2, 'fruit'),
+    (0.95, '/images/products/yoghurt.svg', TRUE, 3, 'dairy'),
+    (4.5, '/images/products/goat-cheese.svg', TRUE, 3, 'dairy'),
+    (1.6, '/images/products/milk.svg', TRUE, 3, 'dairy'),
+    (3.8, '/images/products/country-loaf.svg', TRUE, 4, 'bakery'),
+    (2.3, '/images/products/baguette.svg', TRUE, 4, 'bakery'),
+    (2.8, '/images/products/croissants.svg', FALSE, 4, 'bakery');
 
 INSERT INTO product_translation (product_id, language_code, name, description)
 VALUES
