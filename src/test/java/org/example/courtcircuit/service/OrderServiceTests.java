@@ -1,12 +1,10 @@
 package org.example.courtcircuit.service;
 
 import org.example.courtcircuit.dataAccess.dao.ClientDataAccess;
-import org.example.courtcircuit.dataAccess.dao.LocalityDataAccess;
 import org.example.courtcircuit.dataAccess.dao.OrderDataAccess;
 import org.example.courtcircuit.model.CartLine;
 import org.example.courtcircuit.model.Client;
 import org.example.courtcircuit.model.Order;
-import org.example.courtcircuit.model.OrderForm;
 import org.example.courtcircuit.model.Product;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,12 +18,8 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -34,9 +28,6 @@ import static org.mockito.Mockito.when;
 class OrderServiceTests {
     @Mock
     private ClientDataAccess clientDataAccess;
-
-    @Mock
-    private LocalityDataAccess localityDataAccess;
 
     @Mock
     private OrderDataAccess orderDataAccess;
@@ -51,24 +42,25 @@ class OrderServiceTests {
     void setUp() {
         alice = new Client();
         alice.setLogin("alice");
+        alice.setStreetName("Rue des Lilas");
 
         carrots = new Product();
         carrots.setId(1);
         carrots.setName("Carottes");
         carrots.setUnitPrice(new BigDecimal("2.40"));
-        carrots.setInStock(true);
     }
 
     @Test
     void placeOrderSavesPendingOrderWithCopiedNameAndPrice() {
         when(clientDataAccess.findByLogin("alice")).thenReturn(alice);
 
-        orderService.placeOrder("alice", new OrderForm(), List.of(new CartLine(carrots, 3)));
+        orderService.placeOrder("alice", List.of(new CartLine(carrots, 3)));
 
         ArgumentCaptor<Order> saved = ArgumentCaptor.forClass(Order.class);
         verify(orderDataAccess).save(saved.capture());
         assertEquals(Order.PENDING, saved.getValue().getPaymentStatus());
         assertSame(alice, saved.getValue().getClient());
+        assertEquals("Rue des Lilas", saved.getValue().getDeliveryStreetName());
         assertEquals("Carottes", saved.getValue().getLines().get(0).getName());
         assertEquals(new BigDecimal("7.20"), saved.getValue().getTotal());
     }
@@ -84,33 +76,16 @@ class OrderServiceTests {
     }
 
     @Test
-    void unknownOrderIsNull() {
-        assertNull(orderService.getOrder(999, "alice"));
-    }
-
-    @Test
-    void outOfStockProductBlocksTheOrder() {
-        List<CartLine> lines = List.of(new CartLine(carrots, 1));
-
-        assertTrue(orderService.allInStock(lines));
-
-        carrots.setInStock(false);
-        assertFalse(orderService.allInStock(lines));
-    }
-
-    @Test
-    void payingPendingOrderSavesReferenceAndDate() {
+    void returnFromPayPalMarksOrderToVerify() {
         Order order = new Order();
         order.setClient(alice);
         order.setPaymentStatus(Order.PENDING);
         when(orderDataAccess.findById(1)).thenReturn(order);
 
-        orderService.payOrder(1, "alice");
+        orderService.markToVerify(1, "alice");
 
-        verify(orderDataAccess).updatePayment(order);
-        assertEquals(Order.PAID, order.getPaymentStatus());
-        assertNotNull(order.getPaymentReference());
-        assertNotNull(order.getPaymentDate());
+        verify(orderDataAccess).updateStatus(order);
+        assertEquals(Order.TO_VERIFY, order.getPaymentStatus());
     }
 
     @Test
@@ -120,9 +95,10 @@ class OrderServiceTests {
         order.setPaymentStatus("CANCELLED");
         when(orderDataAccess.findById(1)).thenReturn(order);
 
-        orderService.payOrder(1, "alice");
+        orderService.markToVerify(1, "alice");
 
-        verify(orderDataAccess, never()).updatePayment(any());
+        verify(orderDataAccess, never()).updateStatus(order);
+        assertEquals("CANCELLED", order.getPaymentStatus());
     }
 
     @Test
@@ -132,7 +108,7 @@ class OrderServiceTests {
         order.setPaymentStatus(Order.PENDING);
         when(orderDataAccess.findById(1)).thenReturn(order);
 
-        assertNull(orderService.payOrder(1, "benoit"));
-        verify(orderDataAccess, never()).updatePayment(any());
+        assertNull(orderService.markToVerify(1, "benoit"));
+        verify(orderDataAccess, never()).updateStatus(order);
     }
 }

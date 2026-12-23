@@ -1,6 +1,5 @@
 package org.example.courtcircuit.controller;
 
-import org.example.courtcircuit.model.Order;
 import org.example.courtcircuit.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -25,9 +24,7 @@ public class PaymentController {
 
     @GetMapping("/{id}/success")
     public String success(@PathVariable("id") Integer id, Principal principal) {
-        Order order = orderService.payOrder(id, principal.getName());
-
-        if (order == null) {
+        if (orderService.markToVerify(id, principal.getName()) == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
 

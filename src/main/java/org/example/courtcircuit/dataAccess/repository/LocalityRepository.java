@@ -8,6 +8,6 @@ import java.util.List;
 
 @Repository
 public interface LocalityRepository extends JpaRepository<LocalityEntity, Integer> {
-    // Will be used for the future drop-down of locality
+    // Used by the drop-down of localities
     List<LocalityEntity> findAllByOrderByZipCodeAscNameAsc();
 }
