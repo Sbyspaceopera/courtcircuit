@@ -20,6 +20,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -85,5 +86,29 @@ class OrderServiceTests {
 
         verify(orderDataAccess).updateStatus(order);
         assertEquals(Order.TO_VERIFY, order.getPaymentStatus());
+    }
+
+    @Test
+    void cancelledOrderCannotBePaid() {
+        Order order = new Order();
+        order.setClient(alice);
+        order.setPaymentStatus("CANCELLED");
+        when(orderDataAccess.findById(1)).thenReturn(order);
+
+        orderService.markToVerify(1, "alice");
+
+        verify(orderDataAccess, never()).updateStatus(order);
+        assertEquals("CANCELLED", order.getPaymentStatus());
+    }
+
+    @Test
+    void clientCannotPayTheOrderOfSomeoneElse() {
+        Order order = new Order();
+        order.setClient(alice);
+        order.setPaymentStatus(Order.PENDING);
+        when(orderDataAccess.findById(1)).thenReturn(order);
+
+        assertNull(orderService.markToVerify(1, "benoit"));
+        verify(orderDataAccess, never()).updateStatus(order);
     }
 }

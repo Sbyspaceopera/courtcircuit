@@ -27,6 +27,8 @@ docker compose up -d
 docker compose down -v
 ```
 
+To add a product or a category, also add its name in `product_translation` or `category_translation`. If it is translated in only one language, the site shows that language. Without any translation, it is not shown.
+
 ### Payment
 Payments use the PayPal sandbox : no real money is involved.
 
