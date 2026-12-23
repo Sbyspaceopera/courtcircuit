@@ -13,9 +13,6 @@ import java.util.Locale;
 
 @Service
 public class CategoryAndProductService {
-    private static final String DEFAULT_LANGUAGE = "en";
-    private static final List<String> LANGUAGES = List.of("en", "fr");
-
     private final CategoryDataAccess categoryDataAccess;
     private final ProductDataAccess productDataAccess;
 
@@ -86,10 +83,8 @@ public class CategoryAndProductService {
         return language.equals("fr") ? "en" : "fr";
     }
 
-    // Translations exist only in English and French
+    // Translations exist only in English and French: English for any other language
     String languageCode(Locale locale) {
-        String language = locale.getLanguage();
-
-        return LANGUAGES.contains(language) ? language : DEFAULT_LANGUAGE;
+        return locale.getLanguage().equals("fr") ? "fr" : "en";
     }
 }

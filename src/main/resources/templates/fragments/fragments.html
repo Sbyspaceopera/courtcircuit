@@ -43,13 +43,42 @@
 
 <!-- A product of the catalog -->
 <article th:fragment="productTile(product)" class="tile">
-    <!-- Default to the courcircuit logo if no image-->
+    <!-- Default to the CourtCircuit logo if no image -->
     <img th:src="${product.imageUrl} ?: @{/images/CourtCircuit.webp}" th:alt="${product.name}">
     <h2 th:text="${product.name}">Error</h2>
     <p class="price" th:text="|${#numbers.formatDecimal(product.unitPrice, 1, 2)} €|">Error</p>
     <p th:unless="${product.inStock}" class="unavailable" th:text="#{product.unavailable}">Unavailable</p>
     <a th:href="@{/product/{id}(id=${product.id})}" th:text="#{product.details}">Details</a>
 </article>
+
+<!-- Address fields, used inside a form that has a th:object -->
+<th:block th:fragment="addressFields">
+    <p>
+        <label for="streetName" th:text="#{register.streetName}">Street</label><br>
+        <input type="text" th:field="*{streetName}" required>
+        <span class="error" th:errors="*{streetName}"></span>
+    </p>
+    <p>
+        <label for="numInStreet" th:text="#{register.numInStreet}">Number</label><br>
+        <input type="text" th:field="*{numInStreet}" required>
+        <span class="error" th:errors="*{numInStreet}"></span>
+    </p>
+    <p>
+        <label for="box" th:text="#{register.box}">Box (optional)</label><br>
+        <input type="text" th:field="*{box}">
+        <span class="error" th:errors="*{box}"></span>
+    </p>
+    <p>
+        <label for="localityId" th:text="#{register.locality}">City</label><br>
+        <select th:field="*{localityId}" required>
+            <option value="" th:text="#{register.chooseLocality}">Choose a city</option>
+            <option th:each="locality : ${localities}"
+                    th:value="${locality.id}"
+                    th:text="|${locality.zipCode} ${locality.name} (${locality.country})|">5000 Namur</option>
+        </select>
+        <span class="error" th:errors="*{localityId}"></span>
+    </p>
+</th:block>
 
 <footer th:fragment="footer" class="footer">
     <p>CourtCircuit</p>

@@ -59,31 +59,7 @@
             </div>
             <div>
                 <h2 th:text="#{register.address}">Your address</h2>
-                <p>
-                    <label for="streetName" th:text="#{register.streetName}">Street</label><br>
-                    <input type="text" th:field="*{streetName}" required>
-                    <span class="error" th:errors="*{streetName}"></span>
-                </p>
-                <p>
-                    <label for="numInStreet" th:text="#{register.numInStreet}">Number</label><br>
-                    <input type="text" th:field="*{numInStreet}" required>
-                    <span class="error" th:errors="*{numInStreet}"></span>
-                </p>
-                <p>
-                    <label for="box" th:text="#{register.box}">Box (optional)</label><br>
-                    <input type="text" th:field="*{box}">
-                    <span class="error" th:errors="*{box}"></span>
-                </p>
-                <p>
-                    <label for="localityId" th:text="#{register.locality}">City</label><br>
-                    <select th:field="*{localityId}" required>
-                        <option value="" th:text="#{register.chooseLocality}">Choose a city</option>
-                        <option th:each="locality : ${localities}"
-                                th:value="${locality.id}"
-                                th:text="|${locality.zipCode} ${locality.name} (${locality.country})|">5000 Namur</option>
-                    </select>
-                    <span class="error" th:errors="*{localityId}"></span>
-                </p>
+                <th:block th:replace="~{fragments/fragments :: addressFields}"></th:block>
             </div>
         </div>
         <button type="submit" th:text="#{register.submit}">Sign up</button>

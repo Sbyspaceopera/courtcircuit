@@ -3,7 +3,6 @@ package org.example.courtcircuit.configuration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ResourceBundleMessageSource;
-import org.springframework.validation.DefaultMessageCodesResolver;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -15,11 +14,6 @@ import java.util.Locale;
 
 @Configuration
 public class MainConfiguration implements WebMvcConfigurer {
-    @Bean
-    public DefaultMessageCodesResolver defaultMessageCodesResolver() {
-        return new DefaultMessageCodesResolver();
-    }
-
     @Bean
     public ResourceBundleMessageSource messageSource() {
         ResourceBundleMessageSource messageSource = new ResourceBundleMessageSource();

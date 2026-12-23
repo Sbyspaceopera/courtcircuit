@@ -1,6 +1,6 @@
 services:
   court_circuit_db:
-    image: 'postgres:latest'
+    image: 'postgres:18'
     environment:
       - 'POSTGRES_DB=courtcircuitDB'
       - 'POSTGRES_PASSWORD=password'

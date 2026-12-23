@@ -45,6 +45,7 @@ public class CartService {
 
         return total;
     }
+
     // The product exists and is in stock
     public boolean isAvailable(Integer productId, Locale locale) {
         Product product = categoryAndProductService.getProduct(productId, locale);
