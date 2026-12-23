@@ -14,7 +14,7 @@
     <p><strong th:text="#{order.status}">Payment</strong> :
        <span th:text="#{${'order.status.' + order.paymentStatus}}">Pending</span></p>
 
-    <p th:if="${param.cancelled}" class="error" role="alert" th:text="#{payment.cancelled}">Payment cancelled.</p>
+    <p th:if="${param.cancelled != null and order.paymentStatus == 'PENDING'}" class="error" role="alert" th:text="#{payment.cancelled}">Payment cancelled.</p>
 
     <table class="cart">
         <thead>

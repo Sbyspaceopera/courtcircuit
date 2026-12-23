@@ -11,7 +11,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="icon" type="image/webp" th:href="@{/images/CourtCircuit.webp}">
 </head>
-<body>
+<!-- Disable the button after the first click: a double click does not send the form twice -->
+<body onsubmit="if (event.submitter) event.submitter.disabled = true">
 
 <div th:replace="~{fragments/fragments :: banner}"></div>
 

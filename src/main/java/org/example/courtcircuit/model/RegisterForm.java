@@ -13,6 +13,8 @@ public class RegisterForm {
 
     @NotBlank
     @Size(min = 3, max = 50)
+    // No spaces: Spring Security removes them when the client logs in
+    @Pattern(regexp = "[A-Za-z0-9._-]*")
     private String username;
 
     @NotBlank
