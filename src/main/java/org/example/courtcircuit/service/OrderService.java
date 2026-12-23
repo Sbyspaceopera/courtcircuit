@@ -15,20 +15,21 @@ import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 public class OrderService {
     private final ClientDataAccess clientDataAccess;
     private final LocalityDataAccess localityDataAccess;
     private final OrderDataAccess orderDataAccess;
+    private final PayPalService payPalService;
 
     @Autowired
     public OrderService(ClientDataAccess clientDataAccess, LocalityDataAccess localityDataAccess,
-                        OrderDataAccess orderDataAccess) {
+                        OrderDataAccess orderDataAccess, PayPalService payPalService) {
         this.clientDataAccess = clientDataAccess;
         this.localityDataAccess = localityDataAccess;
         this.orderDataAccess = orderDataAccess;
+        this.payPalService = payPalService;
     }
 
     public List<Locality> getLocalities() {
@@ -97,14 +98,16 @@ public class OrderService {
         return order;
     }
 
-    // Returns null when the order does not exist or belongs to someone else
-    public Order payOrder(Integer id, String login) {
+    // Returns null when the order does not exist or belongs to someone else.
+    // The order stays pending unless PayPal confirms the transaction.
+    public Order payOrder(Integer id, String login, String transactionId) {
         Order order = getOrder(id, login);
 
         // Only a pending order can be paid
-        if (order != null && order.getPaymentStatus().equals(Order.PENDING)) {
+        if (order != null && order.getPaymentStatus().equals(Order.PENDING)
+                && payPalService.isPaid(transactionId, order.getTotal())) {
             order.setPaymentStatus(Order.PAID);
-            order.setPaymentReference("PAYPAL-" + UUID.randomUUID());
+            order.setPaymentReference(transactionId);
             order.setPaymentDate(OffsetDateTime.now());
             orderDataAccess.updatePayment(order);
         }

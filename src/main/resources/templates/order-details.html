@@ -15,6 +15,7 @@
        <span th:text="#{${'order.status.' + order.paymentStatus}}">Pending</span></p>
 
     <p th:if="${param.cancelled}" class="error" role="alert" th:text="#{payment.cancelled}">Payment cancelled.</p>
+    <p th:if="${param.notPaid}" class="error" role="alert" th:text="#{payment.notConfirmed}">Payment not confirmed.</p>
 
     <table class="cart">
         <thead>

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.security.Principal;
@@ -24,11 +25,18 @@ public class PaymentController {
     }
 
     @GetMapping("/{id}/success")
-    public String success(@PathVariable("id") Integer id, Principal principal) {
-        Order order = orderService.payOrder(id, principal.getName());
+    public String success(@PathVariable("id") Integer id, Principal principal,
+                          // Transaction id that PayPal adds to the address
+                          @RequestParam(name = "tx", required = false) String transactionId) {
+        Order order = orderService.payOrder(id, principal.getName(), transactionId);
 
         if (order == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        // PayPal did not confirm the payment
+        if (!order.getPaymentStatus().equals(Order.PAID)) {
+            return "redirect:/order/" + id + "?notPaid";
         }
 
         return "redirect:/order/" + id;

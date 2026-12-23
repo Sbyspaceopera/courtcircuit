@@ -41,6 +41,9 @@ class OrderServiceTests {
     @Mock
     private OrderDataAccess orderDataAccess;
 
+    @Mock
+    private PayPalService payPalService;
+
     @InjectMocks
     private OrderService orderService;
 
@@ -99,18 +102,33 @@ class OrderServiceTests {
     }
 
     @Test
-    void payingPendingOrderSavesReferenceAndDate() {
+    void confirmedPaymentSavesPayPalReferenceAndDate() {
         Order order = new Order();
         order.setClient(alice);
         order.setPaymentStatus(Order.PENDING);
         when(orderDataAccess.findById(1)).thenReturn(order);
+        when(payPalService.isPaid("TX123", order.getTotal())).thenReturn(true);
 
-        orderService.payOrder(1, "alice");
+        orderService.payOrder(1, "alice", "TX123");
 
         verify(orderDataAccess).updatePayment(order);
         assertEquals(Order.PAID, order.getPaymentStatus());
-        assertNotNull(order.getPaymentReference());
+        assertEquals("TX123", order.getPaymentReference());
         assertNotNull(order.getPaymentDate());
+    }
+
+    @Test
+    void paymentNotConfirmedByPayPalLeavesOrderPending() {
+        Order order = new Order();
+        order.setClient(alice);
+        order.setPaymentStatus(Order.PENDING);
+        when(orderDataAccess.findById(1)).thenReturn(order);
+        when(payPalService.isPaid("FAKE", order.getTotal())).thenReturn(false);
+
+        orderService.payOrder(1, "alice", "FAKE");
+
+        verify(orderDataAccess, never()).updatePayment(any());
+        assertEquals(Order.PENDING, order.getPaymentStatus());
     }
 
     @Test
@@ -120,7 +138,7 @@ class OrderServiceTests {
         order.setPaymentStatus("CANCELLED");
         when(orderDataAccess.findById(1)).thenReturn(order);
 
-        orderService.payOrder(1, "alice");
+        orderService.payOrder(1, "alice", "TX123");
 
         verify(orderDataAccess, never()).updatePayment(any());
     }
@@ -132,7 +150,7 @@ class OrderServiceTests {
         order.setPaymentStatus(Order.PENDING);
         when(orderDataAccess.findById(1)).thenReturn(order);
 
-        assertNull(orderService.payOrder(1, "benoit"));
+        assertNull(orderService.payOrder(1, "benoit", "TX123"));
         verify(orderDataAccess, never()).updatePayment(any());
     }
 }
